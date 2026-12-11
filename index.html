@@ -1,1837 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>WANTED: Koyel (Broken Promise Notice)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f4e4bc;
-      --paper-dark: #d9c398;
-      --ink: #2b1d0e;
-      --crimson: #8b1e1e;
-      --green: #2d5a27;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  
+  <!-- Innocent Link Preview for Instagram DM -->
+  <title>AuraScan AI — Gamer Vibe & Reflex Check</title>
+  <meta property="og:title" content="AuraScan AI — Gamer Vibe & Reflex Check" />
+  <meta property="og:description" content="Hold your thumb for 5 seconds to scan your real-time gamer aura & reflex tier." />
+  <meta name="theme-color" content="#060b16" />
 
+  <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    body {
-      background-color: #1c130a;
-      background-image: radial-gradient(circle, #332211 0%, #120b05 100%);
-      font-family: 'Special Elite', monospace;
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px;
-      overflow-x: hidden;
-    }
-
-    /* Screen Earthquake Animation */
-    @keyframes earthquake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-10px, 6px) rotate(-3deg); }
-      40% { transform: translate(10px, -8px) rotate(3deg); }
-      60% { transform: translate(-8px, -4px) rotate(-2deg); }
-      80% { transform: translate(8px, 6px) rotate(2deg); }
-    }
-
-    .shake-screen {
-      animation: earthquake 0.45s ease-in-out;
-    }
-
-    /* Top System Toasts (Extended display duration) */
-    .system-toast {
-      position: fixed;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 20, 20, 0.97);
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.84rem;
-      padding: 14px 18px;
-      border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.75);
-      border: 1px solid #ff3b30;
-      z-index: 10000;
-      width: 92%;
-      max-width: 385px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: top 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-    }
-
-    .system-toast.show {
-      top: 14px;
-    }
-
-    .toast-icon {
-      font-size: 1.5rem;
-    }
-
-    /* ULTRA-REALISTIC FALLEN GIRL HAIR ON SCREEN (Dodge 7) */
-    .realistic-hair-overlay {
-      display: none;
-      position: fixed;
-      top: 22%;
-      left: 14%;
-      width: 270px;
-      height: 230px;
-      z-index: 9850;
-      cursor: pointer;
-      touch-action: none;
-      transform: rotate(-4deg);
-    }
-
-    /* Floating Brainrot Emoji Particles */
-    .emoji-particle {
-      position: fixed;
-      font-size: 1.7rem;
-      pointer-events: none;
-      z-index: 9500;
-      animation: floatUpFade 1s ease-out forwards;
-    }
-
-    @keyframes floatUpFade {
-      0% { opacity: 1; transform: translateY(0) scale(0.8) rotate(0deg); }
-      100% { opacity: 0; transform: translateY(-75px) scale(1.35) rotate(20deg); }
-    }
-
-    .poster {
-      background-color: var(--paper);
-      background-image: 
-        radial-gradient(rgba(139, 90, 43, 0.15) 20%, transparent 80%),
-        linear-gradient(to bottom, rgba(217, 195, 152, 0.4), rgba(180, 145, 95, 0.5));
+    html, body {
       width: 100%;
-      max-width: 450px;
-      padding: 18px 15px;
-      border: 6px double var(--ink);
-      box-shadow: 
-        0 15px 35px rgba(0,0,0,0.85),
-        inset 0 0 45px rgba(107, 68, 35, 0.55);
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #0f1c38 0%, #060b16 70%);
+      color: #e6f1ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 380px;
       text-align: center;
-      position: relative;
-      border-radius: 3px;
-      transition: transform 0.65s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 28px 20px;
+      background: rgba(13, 22, 42, 0.7);
+      border: 1px solid rgba(0, 242, 254, 0.2);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
     }
 
-    /* Gravity Flip at Dodge 12 & 13 */
-    .poster.flipped {
-      transform: rotate(180deg);
+    .badge {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #00f2fe;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
     }
-
-    .nail {
-      width: 10px;
-      height: 10px;
-      background: #1a1108;
-      border-radius: 50%;
-      position: absolute;
-      box-shadow: 1px 1px 2px rgba(255,255,255,0.3);
-    }
-    .nail.tl { top: 10px; left: 10px; }
-    .nail.tr { top: 10px; right: 10px; }
-    .nail.bl { bottom: 10px; left: 10px; }
-    .nail.br { bottom: 10px; right: 10px; }
 
     h1 {
-      font-family: 'Rye', serif;
-      font-size: 2.75rem;
-      letter-spacing: 3px;
-      line-height: 1;
-      color: var(--ink);
-      text-transform: uppercase;
-      border-bottom: 3px solid var(--ink);
-      border-top: 3px solid var(--ink);
-      padding: 5px 0;
-      margin-bottom: 5px;
-      text-shadow: 2px 2px 0px rgba(0,0,0,0.12);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
-    .sub-header {
-      font-weight: bold;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    .subtitle {
+      font-size: 14px;
+      color: #94a9c9;
+      line-height: 1.45;
     }
 
-    .mugshot-box {
-      width: 145px;
-      height: 145px;
-      margin: 0 auto 8px;
-      border: 3px solid var(--ink);
-      background: #e6d2a8;
+    .scanner-wrap {
       position: relative;
+      width: 175px;
+      height: 175px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      box-shadow: inset 0 0 18px rgba(0,0,0,0.25);
+      justify-content: center;
+      margin: 8px 0;
     }
 
-    .noob-svg {
-      width: 92px;
-      height: 92px;
-      filter: sepia(0.45) contrast(1.15);
-    }
-
-    .stamp {
+    .progress-ring {
       position: absolute;
-      bottom: 8px;
-      background: rgba(139, 30, 30, 0.92);
-      color: var(--paper);
-      font-weight: bold;
-      padding: 3px 8px;
-      font-size: 0.7rem;
-      transform: rotate(-8deg);
-      border: 2px dashed var(--paper);
-      letter-spacing: 1px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      inset: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
     }
 
-    .stamp.resolved {
-      background: rgba(45, 90, 39, 0.95);
-      transform: rotate(6deg);
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 6;
     }
 
-    .outlaw-name {
-      font-family: 'Rye', serif;
-      font-size: 1.75rem;
-      margin-bottom: 5px;
-      color: var(--crimson);
+    .ring-bg {
+      stroke: rgba(0, 242, 254, 0.15);
     }
 
-    .promise-banner {
-      background: rgba(139, 30, 30, 0.1);
-      border: 2px dashed var(--crimson);
-      padding: 6px 8px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
-      line-height: 1.3;
+    .ring-fill {
+      stroke: #00f2fe;
+      stroke-linecap: round;
+      stroke-dasharray: 502;
+      stroke-dashoffset: 502;
+      transition: stroke-dashoffset 0.06s linear;
+      filter: drop-shadow(0 0 8px #00f2fe);
     }
 
-    .promise-quote {
-      font-weight: bold;
-      color: var(--crimson);
-      font-size: 0.86rem;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    /* Fake Robux Fine Counter */
-    .robux-fine-banner {
-      background: var(--ink);
-      color: #ffdf6b;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      border: 2px solid var(--crimson);
-      transition: background-color 0.2s, transform 0.15s;
-    }
-
-    .robux-fine-banner.siren {
-      background: var(--crimson);
-      color: #fff;
-      transform: scale(1.04);
-    }
-
-    .suspect-profile {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      text-align: left;
-      font-size: 0.74rem;
-      background: rgba(43, 29, 14, 0.07);
-      border: 1px solid var(--ink);
-      padding: 6px 8px;
-      margin-bottom: 8px;
-    }
-
-    .suspect-profile div strong {
-      color: var(--crimson);
-      text-transform: uppercase;
-    }
-
-    .crimes-box {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.22);
-      border: 2px solid var(--ink);
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
-
-    .crimes-title {
-      font-family: 'Rye', serif;
-      font-size: 0.85rem;
-      text-align: center;
-      border-bottom: 1px dashed var(--ink);
-      padding-bottom: 3px;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-    }
-
-    .crimes-list {
-      list-style-type: none;
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-
-    .crimes-list li {
-      margin-bottom: 4px;
-      padding-left: 14px;
+    .scanner-btn {
       position: relative;
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, rgba(7, 15, 32, 0.95) 75%);
+      border: 1.5px solid rgba(0, 242, 254, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      touch-action: none;
     }
 
-    .crimes-list li::before {
-      content: "❖";
+    .scanner-btn.scanning {
+      transform: scale(0.95);
+      box-shadow: 0 0 32px rgba(0, 242, 254, 0.45);
+      border-color: #00f2fe;
+    }
+
+    .fingerprint {
+      width: 72px;
+      height: 72px;
+      stroke: #00f2fe;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .scan-line {
       position: absolute;
       left: 0;
-      color: var(--crimson);
-    }
-
-    .meter-box {
-      margin-bottom: 8px;
-      text-align: left;
-    }
-
-    .meter-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      font-weight: bold;
-      margin-bottom: 3px;
-    }
-
-    .meter-track {
       width: 100%;
-      height: 11px;
-      background: rgba(43, 29, 14, 0.15);
-      border: 2px solid var(--ink);
-      overflow: hidden;
+      height: 3px;
+      background: #00f2fe;
+      box-shadow: 0 0 14px 3px #00f2fe;
+      top: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .meter-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--green);
-      transition: width 0.2s ease, background-color 0.3s ease;
+    .scanner-btn.scanning .scan-line {
+      opacity: 1;
+      animation: scanMove 1.1s ease-in-out infinite alternate;
     }
 
-    .bounty-section {
-      border-top: 2px solid var(--ink);
-      border-bottom: 2px solid var(--ink);
-      padding: 5px 0;
-      margin-bottom: 8px;
+    @keyframes scanMove {
+      from { top: 10%; }
+      to { top: 88%; }
     }
 
-    .bounty-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    .percent {
+      font-size: 28px;
+      font-weight: 700;
+      color: #00f2fe;
+      font-variant-numeric: tabular-nums;
+      min-height: 34px;
     }
 
-    .bounty-amount {
-      font-family: 'Rye', serif;
-      font-size: 1.15rem;
-      color: var(--crimson);
-      margin-top: 2px;
+    .status {
+      font-size: 13.5px;
+      color: #a9bddb;
+      min-height: 20px;
     }
 
-    .roast-toast {
-      min-height: 38px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--crimson);
+    .hint {
+      font-size: 12px;
+      color: #627594;
+    }
+
+    /* JUMPSCARE OVERLAY (Preloaded in DOM for zero delay) */
+    #scare-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
-      padding: 0 4px;
-      line-height: 1.25;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .button-arena {
-      position: relative;
+    #scare-overlay.active {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      animation: strobeBg 0.08s infinite;
+    }
+
+    #ghost-img {
       width: 100%;
-      min-height: 115px;
-      border: 1px dashed rgba(43, 29, 14, 0.45);
-      background: rgba(0, 0, 0, 0.03);
-      display: flex;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      transform-origin: center 42%;
+      transform: scale(0.18);
+      will-change: transform, filter;
+    }
+
+    #scare-overlay.active #ghost-img {
+      animation:
+        popOut 0.13s cubic-bezier(0.1, 0.9, 0.2, 1) forwards,
+        violentShake 0.065s linear 0.13s infinite;
+    }
+
+    @keyframes popOut {
+      0%   { transform: scale(0.18); filter: brightness(0.4) contrast(1.4); }
+      70%  { transform: scale(1.42); filter: brightness(1.5) contrast(1.6); }
+      100% { transform: scale(1.18); filter: brightness(1.15) contrast(1.35); }
+    }
+
+    @keyframes violentShake {
+      0%   { transform: scale(1.20) translate(0px, 0px) rotate(0deg); filter: contrast(1.4); }
+      20%  { transform: scale(1.28) translate(-14px, 10px) rotate(-3deg); filter: invert(0.12) contrast(1.7); }
+      40%  { transform: scale(1.16) translate(14px, -12px) rotate(3deg); filter: brightness(1.4) contrast(1.5); }
+      60%  { transform: scale(1.30) translate(-10px, -10px) rotate(-2deg); filter: contrast(1.8); }
+      80%  { transform: scale(1.18) translate(12px, 12px) rotate(2deg); filter: brightness(0.85) contrast(1.6); }
+      100% { transform: scale(1.22) translate(0px, 0px) rotate(0deg); }
+    }
+
+    @keyframes strobeBg {
+      0%, 100% { background: #000; }
+      50%      { background: #260000; }
+    }
+
+    /* AFTER PRANK SCREEN */
+    #reveal-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #060b16;
+      display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 12px 8px;
-      gap: 12px;
-    }
-
-    .btn {
-      font-family: 'Special Elite', monospace;
-      font-weight: bold;
-      font-size: 0.85rem;
-      padding: 10px 14px;
-      border: 2px solid var(--ink);
-      cursor: pointer;
-      text-transform: uppercase;
-      box-shadow: 3px 3px 0px var(--ink);
-      transition: transform 0.15s ease, background-color 0.2s;
-      touch-action: manipulation;
-    }
-
-    .btn-accept {
-      background-color: var(--green);
-      color: #fff;
-      z-index: 2;
-    }
-
-    /* Full-Page Sprinting Red Button */
-    .btn-busy {
-      background-color: var(--crimson);
-      color: #fff;
-      z-index: 9000;
-      transition: left 0.28s cubic-bezier(0.25, 1, 0.5, 1), top 0.28s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s ease, background-color 0.2s;
-    }
-
-    /* Camouflage Color Swap (Dodge 16) */
-    .btn-busy.camo-green {
-      background-color: var(--green) !important;
-    }
-    .btn-accept.camo-red {
-      background-color: var(--crimson) !important;
-    }
-
-    .btn-busy.surrendered {
-      background-color: #5c4b3b !important;
-      border-style: dashed;
-      transform: scale(1) rotate(0deg) !important;
-      box-shadow: 0 0 15px rgba(255, 223, 107, 0.9);
-    }
-
-    /* Clone Decoy Buttons (Dodge 10) */
-    .decoy-btn {
-      position: fixed;
-      background-color: var(--crimson);
-      color: #fff;
-      font-family: 'Special Elite', monospace;
-      font-weight: bold;
-      font-size: 0.82rem;
-      padding: 9px 12px;
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0px var(--ink);
-      z-index: 8900;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: transform 0.2s ease;
-    }
-
-    /* Modals */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.84);
-      z-index: 9999;
       justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
-
-    .roblox-modal {
-      background: #232527;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      width: 100%;
-      max-width: 350px;
-      border-radius: 10px;
-      padding: 20px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.95);
-      border: 1px solid #393b3d;
+      padding: 28px;
+      gap: 16px;
     }
 
-    .roblox-modal h4 {
-      font-size: 1.12rem;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #393b3d;
-    }
-
-    .roblox-modal p {
-      font-size: 0.86rem;
-      color: #bdbebe;
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    /* Fake 99% Loading Bar (Dodge 6) */
-    .excuse-progress-track {
-      width: 100%;
-      height: 18px;
-      background: #141516;
-      border-radius: 9px;
-      border: 1px solid #555;
-      overflow: hidden;
-      margin: 12px 0 8px;
-    }
-
-    .excuse-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #2d5a27, #52b788);
-      transition: width 0.25s ease, background 0.2s ease;
-    }
-
-    /* Fake Incoming CEO Call (Dodge 11) */
-    .ceo-call-card {
-      background: linear-gradient(180deg, #1b2028 0%, #0f1217 100%);
-      color: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      width: 100%;
-      max-width: 335px;
-      border-radius: 22px;
-      padding: 26px 20px;
-      text-align: center;
-      border: 2px solid #3d4654;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.95);
-    }
-
-    .ceo-avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: #e2231a;
-      margin: 0 auto 12px;
+    #reveal-screen.active {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      box-shadow: 0 0 20px rgba(226, 35, 26, 0.65);
-      animation: pulseCall 1s infinite alternate;
+      animation: fadeIn 0.4s ease forwards;
     }
 
-    @keyframes pulseCall {
-      0% { transform: scale(0.95); }
-      100% { transform: scale(1.06); }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
-    .call-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
+    #reveal-screen h2 {
+      font-size: 28px;
+      color: #00f2fe;
     }
 
-    .call-btn {
-      flex: 1;
-      padding: 12px 8px;
-      border: none;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 0.8rem;
+    #reveal-screen p {
+      font-size: 16px;
+      color: #b7c9e2;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .retry-btn {
+      margin-top: 10px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid #00f2fe;
+      background: rgba(0, 242, 254, 0.12);
+      color: #00f2fe;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      color: #fff;
-    }
-
-    .call-decline {
-      background: #e63946;
-    }
-
-    .call-answer {
-      background: #2a9d8f;
-    }
-
-    /* Ego Choice Buttons (Dodge 13) */
-    .ego-choice-btn {
-      background: #191a1c;
-      color: #ffdf6b;
-      border: 1px solid #555;
-      border-radius: 8px;
-      padding: 11px 12px;
-      width: 100%;
-      font-size: 0.84rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 10px;
-      text-align: left;
-      transition: background 0.15s;
-    }
-    .ego-choice-btn:hover, .ego-choice-btn:active {
-      background: #2d5a27;
-      color: #fff;
-    }
-
-    /* Overheating 420°C Button Box (Dodge 14) */
-    .hot-btn-visual {
-      display: inline-block;
-      background: linear-gradient(135deg, #ff2a00, #ff8800);
-      color: #fff;
-      font-family: 'Special Elite', monospace;
-      font-weight: bold;
-      padding: 12px 18px;
-      border-radius: 8px;
-      border: 2px solid #fff;
-      box-shadow: 0 0 22px rgba(255, 60, 0, 0.9);
-      margin: 8px 0 12px;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.3s, box-shadow 0.3s;
-    }
-
-    .hot-btn-visual.moaning {
-      transform: scale(1.12) rotate(-3deg);
-      background: linear-gradient(135deg, #ff4d94, #ff85b3);
-      box-shadow: 0 0 28px rgba(255, 77, 148, 0.95);
-    }
-
-    .hot-btn-visual.cooled {
-      background: linear-gradient(135deg, #0096c7, #48cae4);
-      box-shadow: 0 0 20px rgba(72, 202, 228, 0.8);
-    }
-
-    .splash-water-btn {
-      background: #0077b6;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-weight: bold;
-      font-size: 0.92rem;
-      cursor: pointer;
-      width: 100%;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(0, 119, 182, 0.5);
-      transition: transform 0.1s, background 0.2s;
-    }
-
-    .splash-water-btn:active {
-      transform: scale(0.96);
-    }
-
-    .raw-tap-btn {
-      background: #3a2222;
-      color: #ff9999;
-      border: 1px dashed #ff4d4d;
-      border-radius: 6px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    /* Bracketed CAPTCHA Prompt & Text Input (Dodge 18) */
-    .captcha-target-box {
-      background: #141516;
-      border: 1px dashed #ffdf6b;
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.84rem;
-      color: #ffdf6b;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .captcha-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid #666;
-      background: #191a1c;
-      color: #fff;
-      font-size: 0.86rem;
-      margin-bottom: 8px;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .captcha-input:focus {
-      border-color: #ffdf6b;
-    }
-
-    .captcha-hint {
-      font-size: 0.76rem;
-      color: #ff6b6b;
-      min-height: 18px;
-      margin-bottom: 8px;
-    }
-
-    /* Biometric Thumb Scanner (Dodge 19) */
-    .thumb-scanner-ring {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 3px dashed #52b788;
-      margin: 12px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      cursor: pointer;
-      position: relative;
-      background: #141516;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .thumb-scanner-ring.scanning {
-      transform: scale(1.08);
-      border-color: #ffdf6b;
-      box-shadow: 0 0 22px rgba(255, 223, 107, 0.55);
-    }
-
-    .roblox-btn {
-      background: #fff;
-      color: #232527;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 18px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-      width: 100%;
-      transition: background-color 0.2s, color 0.2s, opacity 0.2s;
-    }
-
-    .roblox-btn.unlocked {
-      background: #2d5a27;
-      color: #fff;
-    }
-
-    .roblox-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .result-panel {
-      display: none;
-      padding: 16px 10px;
-      border: 2px solid var(--ink);
-      background: rgba(255, 255, 255, 0.35);
-      margin-top: 8px;
-    }
-
-    .result-panel h3 {
-      font-family: 'Rye', serif;
-      font-size: 1.3rem;
-      margin-bottom: 8px;
-      color: var(--ink);
-    }
-
-    .result-panel p {
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-
-    .stats-receipt-box {
-      background: rgba(43, 29, 14, 0.1);
-      border: 1px dashed var(--ink);
-      padding: 8px;
-      font-size: 0.78rem;
-      margin-bottom: 12px;
-      text-align: left;
-      line-height: 1.45;
-    }
-
-    .copy-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 8px 14px;
-      cursor: pointer;
-      border: none;
-      font-family: 'Special Elite', monospace;
-      text-transform: uppercase;
-      letter-spacing: 1px;
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
-  <!-- Hidden Audio Element for Moan.mp3 (Place Moan.mp3 in the same folder as this HTML file on your mobile) -->
-  <audio id="moanAudio" src="Moan.mp3" preload="auto"></audio>
+  <div class="container">
+    <div class="badge">AI Bio-Aura v2.6</div>
+    <h1>Gamer Aura Scanner</h1>
+    <p class="subtitle">Place and hold your thumb on the sensor for 5 seconds to measure your reflex & aura tier.</p>
 
-  <!-- Top System Toast -->
-  <div class="system-toast" id="systemToast">
-    <span class="toast-icon" id="toastIcon">🪫</span>
-    <div id="toastBody">
-      <strong>Low Excuse Battery (2%)</strong><br>
-      Connect to a Roblox lobby immediately.
-    </div>
-  </div>
-
-  <!-- ULTRA-REALISTIC FALLEN GIRL HAIR ON SCREEN (Dodge 7) -->
-  <div class="realistic-hair-overlay" id="screenHair">
-    <svg viewBox="0 0 270 230" width="270" height="230" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="hairDropShadow" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="0.95" />
-        </filter>
-      </defs>
-      <!-- Invisible wide hit-area along the curve -->
-      <path d="M 18 28 C 75 58, 45 148, 138 168 C 195 180, 232 142, 256 196"
-            stroke="transparent" stroke-width="38" fill="none" />
-      <!-- 1. LCD Screen Glass Shadow -->
-      <path d="M 19.3 29.5 C 76.3 59.5, 46.3 149.5, 139.3 169.5 C 196.3 181.5, 233.3 143.5, 257.3 197.5"
-            stroke="rgba(0, 0, 0, 0.34)" stroke-width="1.15" fill="none" filter="url(#hairDropShadow)" stroke-linecap="round" />
-      <!-- 2. Main Natural Dark Hair Strand -->
-      <path d="M 18 28 C 75 58, 45 148, 138 168 C 195 180, 232 142, 256 196"
-            stroke="#0e0a07" stroke-width="0.78" fill="none" opacity="0.94" stroke-linecap="round" />
-      <!-- 3. Microscopic Keratin Light Reflection Highlight -->
-      <path d="M 54 96 C 58 134, 96 159, 138 168"
-            stroke="rgba(255, 248, 235, 0.28)" stroke-width="0.32" fill="none" stroke-linecap="round" />
-      <!-- 4. Tiny Hair Follicle Root Bulb -->
-      <ellipse cx="17.6" cy="27.7" rx="1.15" ry="0.7" transform="rotate(28 17.6 27.7)" fill="#1c140e" opacity="0.9" />
-    </svg>
-  </div>
-
-  <!-- 0. Interactive Dramatic Violin Popup (Dodge 5) -->
-  <div class="modal-overlay" id="violinModal">
-    <div class="roblox-modal">
-      <h4>🎻 World's Smallest Violin</h4>
-      <div style="font-size:3rem; margin: 6px 0; animation: pulseCall 0.8s infinite alternate;">🎻😭</div>
-      <p>Playing a sad symphony for Koyel's poor right thumb, which has been forced to do marathon cardio today instead of playing Roblox.</p>
-      <button class="roblox-btn unlocked" id="pressFViolinBtn">Press [ F ] To Pay Respects For Thumb 🫡</button>
-    </div>
-  </div>
-
-  <!-- 1. NASA Satellite Brain-Cell & Excuse Detector (Dodge 6) -->
-  <div class="modal-overlay" id="excuseLoadModal">
-    <div class="roblox-modal">
-      <h4>🛰️ NASA Cap-o-Meter v4.2</h4>
-      <p id="excuseLoadStatus">Contacting NASA Satellites to locate Koyel's last remaining brain cell...</p>
-      <div class="excuse-progress-track">
-        <div class="excuse-progress-fill" id="excuseProgressFill"></div>
-      </div>
-      <p id="excusePctText" style="font-weight:bold; color:#ffdf6b; margin-bottom:10px;">0%</p>
-      <button class="roblox-btn" id="closeExcuseModalBtn" style="display:none;">Accept Roast & Keep Running 😭</button>
-    </div>
-  </div>
-
-  <!-- 2. Fake Incoming Call from Roblox CEO (Dodge 11) -->
-  <div class="modal-overlay" id="ceoCallModal">
-    <div class="ceo-call-card">
-      <div class="ceo-avatar">📞</div>
-      <div style="font-size:0.75rem; color:#a0aab8; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Incoming FaceTime Audio...</div>
-      <h3 style="font-size:1.25rem; margin-bottom:6px;">David Baszucki</h3>
-      <div style="font-size:0.82rem; color:#ffdf6b; margin-bottom:12px;">👑 Founder & CEO of Roblox</div>
-      <p style="font-size:0.8rem; color:#cbd5e1; line-height:1.4;">"Hey Koyel, my servers say you promised to hop online and then ghosted the lobby. Explain yourself!"</p>
-      <div class="call-actions">
-        <button class="call-btn call-decline" id="declineCeoBtn">Decline (I'm Scared +5,000 Fine)</button>
-        <button class="call-btn call-answer" id="answerCeoBtn">Answer & Hop On Roblox</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Reverse-Psychology Ego Trap Popup (Dodge 13) -->
-  <div class="modal-overlay" id="egoTrapModal">
-    <div class="roblox-modal">
-      <h4>📝 Official Skill-Issue Survey</h4>
-      <p>Since you are STILL chasing the red button, Roblox requires you to select your official reason for dodging the lobby:</p>
-      <button class="ego-choice-btn" id="egoChoice1">👶 "I am scared of getting cooked by 8-year-old iPad kids"</button>
-      <button class="ego-choice-btn" id="egoChoice2">👵 "My obby parkour reflexes expired in 2022"</button>
-      <button class="ego-choice-btn" id="egoChoice3">🛌 "My bed and blanket are holding me hostage"</button>
-    </div>
-  </div>
-
-  <!-- 4. OVERHEATING 420°C BUTTON + Moan.mp3 Water Splash Prank (Dodge 14) -->
-  <div class="modal-overlay" id="overheatModal">
-    <div class="roblox-modal">
-      <h4>🔥 WARNING: BUTTON OVERHEATING (420°C)</h4>
-      <p>The red button ran so fast it reached <strong>420°C</strong>! Blow air on your screen or splash it with cold water <strong>7 times</strong> before touching it:</p>
-      
-      <div class="hot-btn-visual" id="hotBtnVisual">🔥 STILL BUSY (<span id="tempDisplay">420</span>°C)</div>
-      
-      <p id="splashRoastMsg" style="font-size:0.83rem; color:#ffdf6b; min-height:38px; font-weight:bold; margin-bottom:10px;">
-        ⚠️ Do NOT touch the hot button without splashing 7 times!
-      </p>
-
-      <button class="splash-water-btn" id="splashWaterBtn">💦 Splash Cold Water (0 / 7)</button>
-      <button class="raw-tap-btn" id="rawTapHotBtn">👆 Touch Red-Hot Button Directly (Skip Water)</button>
-      <button class="roblox-btn unlocked" id="finishCoolBtn" style="display:none; margin-top:8px;">Button Cooled Down! Keep Chasing 🏃‍♀️</button>
-    </div>
-  </div>
-
-  <!-- 5. Fake Roblox Disconnected Popup (Dodge 15) -->
-  <div class="modal-overlay" id="robloxCrashModal">
-    <div class="roblox-modal">
-      <h4>Disconnected</h4>
-      <p>Failed to connect to Koyel's Gaming Promise. (Error Code: 277)<br><br>Reason: Suspect said "I'll come play" and vanished into thin air.</p>
-      <button class="roblox-btn" id="closeCrashBtn">Dismiss & Keep Chasing (5 Left)</button>
-    </div>
-  </div>
-
-  <!-- 6. Anti-Cap CAPTCHA Popup (Dodge 18) -->
-  <div class="modal-overlay" id="captchaModal">
-    <div class="roblox-modal">
-      <h4>🤖 Anti-Cap Security Check</h4>
-      <p>Hold on! To prove you aren't a bot dodging my lobby, type the exact phrase inside the brackets below to unlock the final 2 dodges:</p>
-      <div class="captcha-target-box">
-        [ I admit I am scared of losing in Roblox and my excuses are 100% cap ]
-      </div>
-      <input type="text" id="captchaInput" class="captcha-input" placeholder="Type the text inside [ ] here..." autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="captcha-hint" id="captchaHint"></div>
-      <button class="roblox-btn" id="captchaSubmitBtn" disabled>Verify & Unlock Final 2 Dodges</button>
-    </div>
-  </div>
-
-  <!-- 7. Biometric Thumb Scanner (Dodge 19) -->
-  <div class="modal-overlay" id="thumbScanModal">
-    <div class="roblox-modal">
-      <h4>🕵️‍♀️ Biometric Schedule Scanner</h4>
-      <p id="thumbScanText">Press & HOLD your thumb on the scanner for 3 seconds to verify if you are actually "Busy" right now:</p>
-      <div class="thumb-scanner-ring" id="thumbScannerBtn">👆</div>
-      <div class="excuse-progress-track">
-        <div class="excuse-progress-fill" id="thumbScanFill"></div>
-      </div>
-      <p id="thumbScanResult" style="font-size:0.8rem; color:#ffdf6b; min-height:20px; margin-top:6px;">Hold thumb down...</p>
-      <button class="roblox-btn" id="closeThumbScanBtn" style="display:none; margin-top:10px;">IHaveNoExcusesLeft.exe (Final Dodge)</button>
-    </div>
-  </div>
-
-  <div class="poster" id="posterCard">
-    <div class="nail tl"></div>
-    <div class="nail tr"></div>
-    <div class="nail bl"></div>
-    <div class="nail br"></div>
-
-    <h1>WANTED</h1>
-    <div class="sub-header">For Grand Theft Lobby-Dodging</div>
-
-    <div class="mugshot-box">
-      <svg class="noob-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <polygon id="faceCrown" points="30,10 38,2 50,9 62,2 70,10" fill="#e5b822" stroke="#2b1d0e" stroke-width="2" style="display:none;"/>
-        <rect x="33" y="10" width="34" height="32" rx="5" fill="#d4b24c" stroke="#2b1d0e" stroke-width="3"/>
-        <rect x="42" y="5" width="16" height="5" fill="#d4b24c" stroke="#2b1d0e" stroke-width="2.5"/>
-        <circle cx="43" cy="23" r="2.8" fill="#2b1d0e"/>
-        <circle cx="57" cy="23" r="2.8" fill="#2b1d0e"/>
-        
-        <path id="faceSmile" d="M 41 32 Q 50 39 59 32" stroke="#2b1d0e" stroke-width="3" fill="none" stroke-linecap="round"/>
-        
-        <g id="faceShades" style="display:none;">
-          <rect x="34" y="19" width="32" height="4" fill="#111"/>
-          <rect x="36" y="23" width="12" height="6" fill="#111"/>
-          <rect x="52" y="23" width="12" height="6" fill="#111"/>
-          <rect x="38" y="21" width="4" height="2" fill="#fff"/>
-          <rect x="54" y="21" width="4" height="2" fill="#fff"/>
-          <path d="M 42 34 L 58 32" stroke="#2b1d0e" stroke-width="3" stroke-linecap="round"/>
-        </g>
-
-        <g id="faceCry" style="display:none;">
-          <rect x="41" y="26" width="4" height="10" fill="#4fa4b8"/>
-          <rect x="55" y="26" width="4" height="10" fill="#4fa4b8"/>
-          <path d="M 41 36 Q 50 29 59 36" stroke="#2b1d0e" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <rect x="26" y="43" width="48" height="44" fill="#3b5e8c" stroke="#2b1d0e" stroke-width="3"/>
-        <rect x="9" y="43" width="16" height="40" fill="#d4b24c" stroke="#2b1d0e" stroke-width="3"/>
-        <rect x="75" y="43" width="16" height="40" fill="#d4b24c" stroke="#2b1d0e" stroke-width="3"/>
+    <div class="scanner-wrap">
+      <svg class="progress-ring" width="175" height="175" viewBox="0 0 175 175">
+        <circle class="ring-bg" cx="87.5" cy="87.5" r="80"></circle>
+        <circle class="ring-fill" id="ring-fill" cx="87.5" cy="87.5" r="80"></circle>
       </svg>
-      <div class="stamp" id="statusStamp">STATUS: SCAMMED THE LOBBY</div>
-    </div>
 
-    <div class="outlaw-name">KOYEL</div>
-
-    <div class="promise-banner">
-      <span class="promise-quote">FAMOUS LAST WORDS: "Yeah I'll come online to play!"</span>
-      <span>Lie Detector Verdict: 100% Fake News (Still Vanished)</span>
-    </div>
-
-    <!-- Live Robux Fine Ticker -->
-    <div class="robux-fine-banner" id="robuxFineBanner">
-      🚨 LATE PENALTY TAX: <span id="robuxTaxAmount">0</span> ROBUX OWED
-    </div>
-
-    <div class="suspect-profile">
-      <div><strong>Promise Rating:</strong> 0 / 10</div>
-      <div><strong>Main Skill:</strong> Ghosting Lobbies</div>
-      <div><strong>Cap Level:</strong> Certified Yapper 🧢</div>
-      <div><strong>Danger Level:</strong> Harmless Noob</div>
-    </div>
-
-    <div class="crimes-box">
-      <div class="crimes-title">Official Sheriff Charges</div>
-      <ul class="crimes-list">
-        <li><strong>First-Degree Baiting:</strong> Promising to hop on Roblox and pulling an FBI-level disappearing act for 2 days.</li>
-        <li><strong>Squad Abandonment:</strong> Leaving her teammate to get cooked in public lobbies alongside 8-year-old Bacon Hairs.</li>
-        <li><strong>Emotional Damage:</strong> Making the lobby wait while she forgets what a Roblox server looks like.</li>
-      </ul>
-    </div>
-
-    <div class="meter-box">
-      <div class="meter-header">
-        <span>KOYEL'S ROBLOX PRO STATUS:</span>
-        <span id="meterLabel">100% Carry Legend</span>
-      </div>
-      <div class="meter-track">
-        <div class="meter-fill" id="meterFill"></div>
+      <div class="scanner-btn" id="scanner-btn">
+        <div class="scan-line"></div>
+        <svg class="fingerprint" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+          <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+          <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+          <path d="M2 12a10 10 0 0 1 18-6"/>
+          <path d="M2 16h.01"/>
+          <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+          <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+          <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+          <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+        </svg>
       </div>
     </div>
 
-    <div class="bounty-section">
-      <div class="bounty-label">Bounty Reward For Return</div>
-      <div class="bounty-amount">1,000,000 Imaginary Robux + 1 Free Carry</div>
-    </div>
-
-    <div id="interactiveSection">
-      <div class="roast-toast" id="roastText">Ready to honor your promise, outlaw? Lobby tonight?</div>
-
-      <div class="button-arena" id="arena">
-        <button class="btn btn-accept" id="acceptBtn">Keep Promise (Hop on Roblox)</button>
-        <button class="btn btn-busy" id="busyBtn">Still Busy</button>
-      </div>
-    </div>
-
-    <div class="result-panel" id="resultPanel">
-      <h3 id="resultTitle"></h3>
-      <p id="resultDesc"></p>
-      <div class="stats-receipt-box" id="statsReceiptBox"></div>
-      <button class="copy-badge" id="copyBtn">Copy Receipt For Chat</button>
-    </div>
+    <div class="percent" id="percent">0%</div>
+    <div class="status" id="status">Hold thumb on sensor to begin</div>
+    <div class="hint">Set volume to 50–60% to hear pulse calibration</div>
   </div>
+
+  <!-- Jumpscare Overlay -->
+  <div id="scare-overlay">
+    <img id="ghost-img" src="ghost.jpg" alt="" />
+  </div>
+
+  <!-- After Prank Screen -->
+  <div id="reveal-screen">
+    <h2>Haha Gotcha! 😂👻</h2>
+    <p>Bolechhili na jumpscare-e tor bhoy lage na? Ekhon kemon laglo?</p>
+    <button class="retry-btn" onclick="location.reload()">Scan Again</button>
+  </div>
+
+  <!-- Scream Audio (Preloaded) -->
+  <audio id="scream-audio" src="scream.mp3" preload="auto"></audio>
 
   <script>
-    // --- 1. Retro Roblox "OOF", Clown Horn, Sad Violin, Sizzle & Moan.mp3 Audio ---
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const scannerBtn   = document.getElementById("scanner-btn");
+    const ringFill     = document.getElementById("ring-fill");
+    const percentEl    = document.getElementById("percent");
+    const statusEl     = document.getElementById("status");
+    const scareOverlay = document.getElementById("scare-overlay");
+    const revealScreen = document.getElementById("reveal-screen");
+    const screamAudio  = document.getElementById("scream-audio");
+
+    const CIRCUMFERENCE = 502;
+    const SCAN_DURATION_MS = 4800;
+    const TRIGGER_PERCENT = 94;
+
+    let isHolding = false;
+    let scared = false;
+    let startTime = 0;
+    let rafId = null;
+    let heartbeatTimeout = null;
+    let audioUnlocked = false;
     let audioCtx = null;
-    const moanAudio = document.getElementById('moanAudio');
 
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
+    function playHeartbeat(intensity) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
 
-    // Play user-uploaded Moan.mp3 on every water splash
-    function playMoanFile() {
+      const makeThump = (offset, freqStart, gainPeak) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freqStart, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(30, now + offset + 0.12);
+
+        gain.gain.setValueAtTime(0.001, now + offset);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.15);
+      };
+
+      // Quiet heartbeat for high contrast against the scream
+      const vol = 0.08 + intensity * 0.10;
+      makeThump(0, 75, vol);
+      makeThump(0.16, 60, vol * 0.8);
+
       if (navigator.vibrate) {
-        navigator.vibrate([80, 40, 180]);
+        navigator.vibrate([45, 75, 65]);
       }
-      try {
-        moanAudio.currentTime = 0;
-        moanAudio.play().catch(e => {
-          console.log("Moan.mp3 playback requires user interaction or file presence.");
-        });
-      } catch (err) {}
     }
 
-    function playSound(type) {
+    function scheduleHeartbeat(progress) {
+      if (!isHolding || scared) return;
+      playHeartbeat(progress);
+      const nextDelay = Math.max(310, 760 - progress * 470);
+      heartbeatTimeout = setTimeout(() => {
+        const currentProgress = Math.min(1, (Date.now() - startTime) / SCAN_DURATION_MS);
+        scheduleHeartbeat(currentProgress);
+      }, nextDelay);
+    }
+
+    function unlockAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      if (!audioUnlocked) {
+        screamAudio.volume = 0;
+        screamAudio.play().then(() => {
+          screamAudio.pause();
+          screamAudio.currentTime = 0;
+          screamAudio.volume = 0.7;
+          audioUnlocked = true;
+        }).catch(() => {});
+      }
+    }
+
+    function updateStatusText(pct) {
+      if (pct < 25)      statusEl.textContent = "Detecting biometric print...";
+      else if (pct < 50) statusEl.textContent = "Reading pulse & reflex rhythm...";
+      else if (pct < 75) statusEl.textContent = "Analyzing gamer aura tier...";
+      else               statusEl.textContent = "Finalizing aura score...";
+    }
+
+    function triggerJumpscare() {
+      scared = true;
+      isHolding = false;
+      clearTimeout(heartbeatTimeout);
+      cancelAnimationFrame(rafId);
+
+      scareOverlay.classList.add("active");
+
+      screamAudio.currentTime = 0;
+      screamAudio.volume = 0.7;
+      screamAudio.play().catch(() => {});
+
       if (navigator.vibrate) {
-        if (type === 'oof') navigator.vibrate(40);
-        else if (type === 'clown' || type === 'boom' || type === 'sizzle') navigator.vibrate([80, 40, 120]);
-        else if (type === 'alarm') navigator.vibrate([150, 60, 150, 60, 200]);
-        else navigator.vibrate([60, 40, 90]);
+        navigator.vibrate([300, 40, 400, 40, 500, 40, 600]);
       }
-      try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
-
-        if (type === 'oof') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(240, now);
-          osc.frequency.exponentialRampToValueAtTime(140, now + 0.11);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.11);
-          osc.start(now);
-          osc.stop(now + 0.11);
-        } else if (type === 'clown') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(480, now);
-          osc.frequency.setValueAtTime(340, now + 0.12);
-          osc.frequency.setValueAtTime(480, now + 0.24);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.38);
-          osc.start(now);
-          osc.stop(now + 0.38);
-        } else if (type === 'boom') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(130, now);
-          osc.frequency.exponentialRampToValueAtTime(32, now + 0.45);
-          gain.gain.setValueAtTime(0.35, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-          osc.start(now);
-          osc.stop(now + 0.45);
-        } else if (type === 'violin') {
-          const notes = [659.25, 622.25, 587.33, 523.25];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.28);
-            gain.gain.setValueAtTime(0.01, now + idx * 0.28);
-            gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.28 + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.008, now + (idx + 1) * 0.28);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + idx * 0.28);
-            osc.stop(now + (idx + 1) * 0.28);
-          });
-        } else if (type === 'sizzle') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(880, now);
-          osc.frequency.exponentialRampToValueAtTime(180, now + 0.35);
-          gain.gain.setValueAtTime(0.25, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        } else if (type === 'alarm') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(720, now);
-          osc.frequency.setValueAtTime(480, now + 0.15);
-          osc.frequency.setValueAtTime(720, now + 0.3);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
-          osc.start(now);
-          osc.stop(now + 0.45);
-        } else if (type === 'win') {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(440, now);
-          osc.frequency.setValueAtTime(554, now + 0.1);
-          osc.frequency.setValueAtTime(659, now + 0.2);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        }
-      } catch (e) {}
-    }
-
-    // --- 2. Elements & State ---
-    const posterCard = document.getElementById('posterCard');
-    const busyBtn = document.getElementById('busyBtn');
-    const acceptBtn = document.getElementById('acceptBtn');
-    const roastText = document.getElementById('roastText');
-    const interactiveSection = document.getElementById('interactiveSection');
-    const resultPanel = document.getElementById('resultPanel');
-    const resultTitle = document.getElementById('resultTitle');
-    const resultDesc = document.getElementById('resultDesc');
-    const statsReceiptBox = document.getElementById('statsReceiptBox');
-    const statusStamp = document.getElementById('statusStamp');
-    const copyBtn = document.getElementById('copyBtn');
-
-    const robuxFineBanner = document.getElementById('robuxFineBanner');
-    const robuxTaxAmount = document.getElementById('robuxTaxAmount');
-    const systemToast = document.getElementById('systemToast');
-    const toastIcon = document.getElementById('toastIcon');
-    const toastBody = document.getElementById('toastBody');
-    const screenHair = document.getElementById('screenHair');
-
-    const meterFill = document.getElementById('meterFill');
-    const meterLabel = document.getElementById('meterLabel');
-    const faceSmile = document.getElementById('faceSmile');
-    const faceShades = document.getElementById('faceShades');
-    const faceCry = document.getElementById('faceCry');
-    const faceCrown = document.getElementById('faceCrown');
-
-    // Modals
-    const violinModal = document.getElementById('violinModal');
-    const pressFViolinBtn = document.getElementById('pressFViolinBtn');
-
-    const excuseLoadModal = document.getElementById('excuseLoadModal');
-    const excuseLoadStatus = document.getElementById('excuseLoadStatus');
-    const excuseProgressFill = document.getElementById('excuseProgressFill');
-    const excusePctText = document.getElementById('excusePctText');
-    const closeExcuseModalBtn = document.getElementById('closeExcuseModalBtn');
-
-    const ceoCallModal = document.getElementById('ceoCallModal');
-    const declineCeoBtn = document.getElementById('declineCeoBtn');
-    const answerCeoBtn = document.getElementById('answerCeoBtn');
-
-    const egoTrapModal = document.getElementById('egoTrapModal');
-    const egoChoice1 = document.getElementById('egoChoice1');
-    const egoChoice2 = document.getElementById('egoChoice2');
-    const egoChoice3 = document.getElementById('egoChoice3');
-
-    const overheatModal = document.getElementById('overheatModal');
-    const hotBtnVisual = document.getElementById('hotBtnVisual');
-    const tempDisplay = document.getElementById('tempDisplay');
-    const splashRoastMsg = document.getElementById('splashRoastMsg');
-    const splashWaterBtn = document.getElementById('splashWaterBtn');
-    const rawTapHotBtn = document.getElementById('rawTapHotBtn');
-    const finishCoolBtn = document.getElementById('finishCoolBtn');
-
-    const robloxCrashModal = document.getElementById('robloxCrashModal');
-    const closeCrashBtn = document.getElementById('closeCrashBtn');
-
-    const captchaModal = document.getElementById('captchaModal');
-    const captchaInput = document.getElementById('captchaInput');
-    const captchaHint = document.getElementById('captchaHint');
-    const captchaSubmitBtn = document.getElementById('captchaSubmitBtn');
-
-    const thumbScanModal = document.getElementById('thumbScanModal');
-    const thumbScannerBtn = document.getElementById('thumbScannerBtn');
-    const thumbScanFill = document.getElementById('thumbScanFill');
-    const thumbScanResult = document.getElementById('thumbScanResult');
-    const closeThumbScanBtn = document.getElementById('closeThumbScanBtn');
-
-    let dodgeCount = 0;
-    const maxDodges = 20;
-    let robuxTax = 0;
-    let totalPixelsChased = 0;
-    let receiptMessage = "";
-    let activeDecoys = [];
-    let toastTimer = null;
-
-    const brainrotEmojis = ['💀', '🧢', '🤡', '🌾', '🏃‍♀️', '💨', '🎻'];
-
-    const roasts = [
-      "1/20: OOF! Look at it run! Missed—just like you missed our lobby.",
-      "2/20: 🏆 NEW WORLD RECORD! Fastest thumb in India at running away from Roblox!",
-      "3/20: 📡 SATELLITE ALERT: We just scanned your phone's background activity!",
-      "4/20: 🛵 ZOMATO ALERT: Your 'Sorry I Was Busy' Noodles are on the way!",
-      "5/20: 🎻 Cue the world's smallest violin for your poor overworked thumb!",
-      "6/20: 🛰️ Hold up! Launching NASA Satellites to verify your excuse...",
-      "7/20: Your thumb is doing a full gym workout chasing this button!",
-      "8/20: ⚠️ LOW BATTERY! Even your phone is running out of excuses.",
-      "9/20: 🩴 MOM RADAR ALERT: Flying Chappal locked onto your location!",
-      "10/20: SHADOW CLONE JUTSU! Which red button is the real one?! 🤡",
-      "11/20: 📞 RING RING! Uh oh, the CEO of Roblox is calling you personally!",
-      "12/20: EARTHQUAKE! Your excuse was so heavy it flipped the whole poster upside-down!",
-      "13/20: 📝 Hold up! Fill out the Official Skill-Issue Survey to continue!",
-      "14/20: 🔥 OVERHEAT ALERT! The button hit 420°C—splash water on it 7 times!",
-      "15/20: ERROR 277! Even the Roblox servers crashed from all this cap.",
-      "16/20: 🦎 CAMOUFLAGE MODE! Wait... which button is Green and which is Red?!",
-      "17/20: 🏥 ICICI THUMB INSURANCE: Your thumb just filed a harassment complaint!",
-      "18/20: HOLD UP! Bot behavior detected. Complete the Anti-Cap CAPTCHA!",
-      "19/20: 🕵️‍♀️ FINAL SECURITY CHECK! Scan your thumb to prove you're actually busy!",
-      "20/20: CROWN UNLOCKED! 20/20 survived. The red button officially surrenders!"
-    ];
-
-    // Increased duration to 7.5 seconds so she has plenty of time to read every notification properly
-    function showSystemToast(icon, htmlText, duration = 7500) {
-      if (toastTimer) clearTimeout(toastTimer);
-      toastIcon.textContent = icon;
-      toastBody.innerHTML = htmlText;
-      systemToast.classList.add('show');
-      toastTimer = setTimeout(() => {
-        systemToast.classList.remove('show');
-      }, duration);
-    }
-
-    // --- 3. Floating Emoji Trail Generator ---
-    function spawnEmojiParticle(x, y, customEmoji = null) {
-      const el = document.createElement('div');
-      el.className = 'emoji-particle';
-      el.textContent = customEmoji || brainrotEmojis[Math.floor(Math.random() * brainrotEmojis.length)];
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1000);
-    }
-
-    // --- 4. ULTRA-REALISTIC FALLEN GIRL HAIR TRAP (Dodge 7) ---
-    function triggerHairWipeRoast(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      playSound('clown');
-      screenHair.style.display = 'none';
-      showSystemToast(
-        '😂',
-        '<strong>AHAHAHA CAUGHT YOU WIPING YOUR SCREEN!! 💀</strong><br>That hair was 100% FAKE! Got you blowing on your phone and swiping at thin air!',
-        7500
-      );
-    }
-    screenHair.addEventListener('touchstart', triggerHairWipeRoast, { passive: false });
-    screenHair.addEventListener('touchmove', triggerHairWipeRoast, { passive: false });
-    screenHair.addEventListener('click', triggerHairWipeRoast);
-
-    // --- 5. Dramatic Violin Modal (Dodge 5) ---
-    pressFViolinBtn.addEventListener('click', () => {
-      playSound('oof');
-      violinModal.style.display = 'none';
-      showSystemToast(
-        '🫡',
-        '<strong>RESPECTS PAID [F]:</strong><br>1x Prayer sent for Koyel\'s exhausted right thumb.',
-        6000
-      );
-    });
-
-    // --- 6. NASA 99% Excuse Loading Trap (Dodge 6) ---
-    function startNasaExcuseTrap() {
-      excuseLoadModal.style.display = 'flex';
-      closeExcuseModalBtn.style.display = 'none';
-      excuseProgressFill.style.background = 'linear-gradient(90deg, #2d5a27, #52b788)';
-      excuseProgressFill.style.width = '12%';
-      excusePctText.textContent = '12%';
-      excuseLoadStatus.textContent = "🛰️ Contacting NASA Satellites to locate Koyel's last remaining brain cell...";
 
       setTimeout(() => {
-        excuseProgressFill.style.width = '54%';
-        excusePctText.textContent = '54%';
-        excuseLoadStatus.textContent = "🔎 Searching all 7 continents for a single believable excuse...";
-      }, 1100);
-
-      setTimeout(() => {
-        excuseProgressFill.style.width = '99%';
-        excusePctText.textContent = '99% (Almost verified...)';
-        excuseLoadStatus.textContent = "🧪 Testing 'Sorry I was busy' in the Sheriff's Cap Laboratory...";
-      }, 2300);
-
-      setTimeout(() => {
-        playSound('alarm');
-        document.body.classList.add('shake-screen');
-        setTimeout(() => document.body.classList.remove('shake-screen'), 500);
-        excuseProgressFill.style.background = '#e63946';
-        excuseProgressFill.style.width = '0%';
-        excusePctText.textContent = '0% — CRITICAL CAP OVERLOAD 💀';
-        excuseLoadStatus.innerHTML = "💥 <strong>SYSTEM EXPLODED:</strong> 0% Real Work Found! 400 Terabytes of Pure Unfiltered Yapping, Bed-Rotting & Reels Scrolling Detected! 🧢🤡";
-        closeExcuseModalBtn.style.display = 'block';
-      }, 4200);
+        scareOverlay.classList.remove("active");
+        revealScreen.classList.add("active");
+      }, 2600);
     }
 
-    closeExcuseModalBtn.addEventListener('click', () => {
-      excuseLoadModal.style.display = 'none';
-    });
+    function scanLoop() {
+      if (!isHolding || scared) return;
 
-    // --- 7. Button Clone Illusion (At Dodge 10) ---
-    function spawnDecoyClones() {
-      clearDecoys();
-      const labels = ["Still Busy 🧢", "Real Button (Trust)", "Tap Me Noob 💀"];
-      labels.forEach(text => {
-        const decoy = document.createElement('button');
-        decoy.className = 'decoy-btn';
-        decoy.textContent = text;
-        const maxX = Math.max(20, window.innerWidth - 150);
-        const maxY = Math.max(20, window.innerHeight - 60);
-        decoy.style.left = `${Math.floor(Math.random() * maxX)}px`;
-        decoy.style.top = `${Math.floor(Math.random() * maxY)}px`;
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(1, elapsed / SCAN_DURATION_MS);
+      const pct = Math.floor(progress * 100);
 
-        const popDecoy = (ev) => {
-          ev.preventDefault();
-          playSound('clown');
-          decoy.textContent = "🤡 BAITED HAHA!";
-          decoy.style.backgroundColor = "#2b1d0e";
-          decoy.style.transform = "scale(1.2)";
-          setTimeout(() => decoy.remove(), 450);
-        };
+      percentEl.textContent = pct + "%";
+      ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+      updateStatusText(pct);
 
-        decoy.addEventListener('click', popDecoy);
-        decoy.addEventListener('touchstart', popDecoy, { passive: false });
-        document.body.appendChild(decoy);
-        activeDecoys.push(decoy);
-      });
-    }
-
-    function clearDecoys() {
-      activeDecoys.forEach(d => d.remove());
-      activeDecoys = [];
-    }
-
-    // --- 8. CEO Phone Call Modal Controls (Dodge 11) ---
-    declineCeoBtn.addEventListener('click', () => {
-      playSound('boom');
-      robuxTax += 5000;
-      robuxTaxAmount.textContent = robuxTax.toLocaleString();
-      ceoCallModal.style.display = 'none';
-      showSystemToast(
-        '💸',
-        '<strong>+5,000 ROBUX COWARDICE TAX ADDED!</strong><br>You hung up on the CEO of Roblox?! He is banishing you to Brookhaven!',
-        6500
-      );
-    });
-
-    answerCeoBtn.addEventListener('click', () => {
-      ceoCallModal.style.display = 'none';
-      acceptBtn.click();
-    });
-
-    // --- 9. Ego Trap Survey Controls (Dodge 13) ---
-    function handleEgoChoice(confessionText) {
-      playSound('clown');
-      egoTrapModal.style.display = 'none';
-      showSystemToast(
-        '📋',
-        `<strong>OFFICIAL CONFESSION RECORDED:</strong><br>Koyel admitted: "${confessionText}" 💀`,
-        6500
-      );
-    }
-    egoChoice1.addEventListener('click', () => handleEgoChoice("Scared of 8-year-old iPad kids"));
-    egoChoice2.addEventListener('click', () => handleEgoChoice("Parkour reflexes expired in 2022"));
-    egoChoice3.addEventListener('click', () => handleEgoChoice("Held hostage by bed & blanket"));
-
-    // --- 10. OVERHEATING 420°C BUTTON + Moan.mp3 Water Splash Prank (Dodge 14) ---
-    let splashCount = 0;
-    const maxSplashes = 7;
-
-    const moanLines = [
-      "😳 1/7:  WAIT PAUSE why does that sound so loud?! 💀",
-      "😩 2/7:  Yo lower your phone volume before someone hears this!! 😭",
-      "💦 3/7:  Stop splashing it so aggressively, people are staring!!",
-      "🥵 4/7:  Bro everyone in the house thinks you're watching something sus!!",
-      "🫣 5/7:  The button is blushing pink! 2 more splashes to go!",
-      "😵‍💫 6/7:  Caught you smiling while making a red button moan 6 times in a row!",
-      "❄️ 7/7:  Button cooled down to 0°C! Your room's audio history is officially ruined 💀"
-    ];
-
-    const dryTapRoasts = [
-      "🔥 OUCH!! SIZZLE!! Did you really just raw-dog a 420°C button without splashing water?! Your thumb is now Deep-Fried KFC Crispy Chicken! 🍗💀 Splash the water!",
-      "🚨 THIRD-DEGREE THUMB BURN! Why are you touching it dry?! The button likes it WET—hit the 💦 Splash Cold Water button first!!",
-      "🍳 SIZZLE!! You just cooked your fingerprint off! Follow instructions noob, splash the water all 7 times!"
-    ];
-    let dryTapIndex = 0;
-
-    splashWaterBtn.addEventListener('click', () => {
-      if (splashCount >= maxSplashes) return;
-      splashCount++;
-
-      // Play user's uploaded Moan.mp3 file!
-      playMoanFile();
-
-      const newTemp = Math.max(0, 420 - (splashCount * 60));
-      tempDisplay.textContent = newTemp;
-      splashWaterBtn.textContent = `💦 Splash Cold Water (${splashCount} / 7)`;
-      splashRoastMsg.style.color = "#ffdf6b";
-      splashRoastMsg.textContent = moanLines[splashCount - 1];
-
-      hotBtnVisual.classList.add('moaning');
-      setTimeout(() => hotBtnVisual.classList.remove('moaning'), 380);
-      const rect = hotBtnVisual.getBoundingClientRect();
-      spawnEmojiParticle(rect.left + rect.width / 2, rect.top, '💦');
-
-      if (splashCount === maxSplashes) {
-        hotBtnVisual.classList.add('cooled');
-        hotBtnVisual.innerHTML = "❄️ COOLED DOWN (0°C)";
-        splashWaterBtn.style.display = 'none';
-        rawTapHotBtn.style.display = 'none';
-        finishCoolBtn.style.display = 'block';
-      }
-    });
-
-    function triggerDryTapRoast() {
-      if (splashCount >= maxSplashes) return;
-      playSound('sizzle');
-      document.body.classList.add('shake-screen');
-      setTimeout(() => document.body.classList.remove('shake-screen'), 450);
-
-      splashRoastMsg.style.color = "#ff6b6b";
-      splashRoastMsg.textContent = dryTapRoasts[dryTapIndex % dryTapRoasts.length];
-      dryTapIndex++;
-    }
-
-    rawTapHotBtn.addEventListener('click', triggerDryTapRoast);
-    hotBtnVisual.addEventListener('click', triggerDryTapRoast);
-
-    finishCoolBtn.addEventListener('click', () => {
-      overheatModal.style.display = 'none';
-    });
-
-    // --- 11. Biometric Thumb Scanner (Dodge 19) ---
-    let scanInterval = null;
-    let scanProgress = 0;
-    let scanCompleted = false;
-
-    function startThumbHold(e) {
-      if (scanCompleted) return;
-      if (e) e.preventDefault();
-      thumbScannerBtn.classList.add('scanning');
-      thumbScanResult.textContent = "Scanning sweat levels & daily schedule...";
-      playSound('oof');
-
-      clearInterval(scanInterval);
-      scanInterval = setInterval(() => {
-        scanProgress += 6;
-        if (scanProgress >= 96) {
-          scanProgress = 100;
-          clearInterval(scanInterval);
-          scanCompleted = true;
-          playSound('alarm');
-          thumbScannerBtn.classList.remove('scanning');
-          thumbScannerBtn.textContent = "🤡";
-          thumbScanFill.style.width = '100%';
-          thumbScanFill.style.background = '#e63946';
-          thumbScanResult.innerHTML = "🚨 <strong>SCAN COMPLETE:</strong> 0% Busy! 100% Scared of Losing in Roblox & Scrolling Reels Under A Blanket!";
-          closeThumbScanBtn.style.display = 'block';
-        } else {
-          thumbScanFill.style.width = `${scanProgress}%`;
-          if (scanProgress === 42) {
-            thumbScanResult.textContent = "Detecting 99.9% Cap in bloodstream...";
-          } else if (scanProgress === 78) {
-            thumbScanResult.textContent = "Checking calendar... 0 meetings found!";
-          }
-        }
-      }, 140);
-    }
-
-    function stopThumbHold() {
-      if (scanCompleted) return;
-      clearInterval(scanInterval);
-      thumbScannerBtn.classList.remove('scanning');
-      scanProgress = 0;
-      thumbScanFill.style.width = '0%';
-      thumbScanResult.textContent = "⚠️ You lifted your thumb too early! Hold for 3 full seconds!";
-    }
-
-    thumbScannerBtn.addEventListener('mousedown', startThumbHold);
-    thumbScannerBtn.addEventListener('touchstart', startThumbHold, { passive: false });
-    window.addEventListener('mouseup', stopThumbHold);
-    window.addEventListener('touchend', stopThumbHold);
-
-    closeThumbScanBtn.addEventListener('click', () => {
-      thumbScanModal.style.display = 'none';
-    });
-
-    // --- 12. Update Mugshot, Skill Bar, & Chaos Milestones ---
-    function updateChaosState(count) {
-      robuxTax += 500;
-      robuxTaxAmount.textContent = robuxTax.toLocaleString();
-      robuxFineBanner.classList.add('siren');
-      setTimeout(() => robuxFineBanner.classList.remove('siren'), 220);
-
-      const pct = Math.max(0, 100 - (count * 5));
-      meterFill.style.width = `${pct}%`;
-
-      if (pct > 65) {
-        meterFill.style.backgroundColor = "#2d5a27";
-        meterLabel.textContent = `${pct}% Carry Legend`;
-      } else if (pct > 30) {
-        meterFill.style.backgroundColor = "#b87314";
-        meterLabel.textContent = `${pct}% Rusty Obby Player`;
-      } else if (pct > 0) {
-        meterFill.style.backgroundColor = "#8b1e1e";
-        meterLabel.textContent = `${pct}% Laggy Bacon Hair`;
-      } else {
-        meterLabel.textContent = `0% Certified iPad Kid`;
-      }
-
-      if (count >= 5 && count < 12) {
-        faceSmile.style.display = 'none';
-        faceShades.style.display = 'block';
-        statusStamp.textContent = "STATUS: TOO COOL FOR LOBBY";
-      } else if (count >= 12 && count < 20) {
-        faceShades.style.display = 'none';
-        faceCry.style.display = 'block';
-        statusStamp.textContent = "STATUS: SWEATING HARD";
-      } else if (count === 20) {
-        faceCry.style.display = 'none';
-        faceSmile.style.display = 'block';
-        faceCrown.style.display = 'block';
-        statusStamp.textContent = "STATUS: DODGE QUEEN";
-      }
-
-      // Reset Camouflage if not on Dodge 16
-      if (count !== 16) {
-        busyBtn.classList.remove('camo-green');
-        acceptBtn.classList.remove('camo-red');
-        if (count < 20) busyBtn.textContent = "Still Busy";
-        acceptBtn.textContent = "Keep Promise (Hop on Roblox)";
-      }
-
-      // Milestone Trolls with extended display time
-      if (count === 2) {
-        showSystemToast(
-          '🏆',
-          '<strong>GUINNESS WORLD RECORD UNLOCKED!</strong><br>Fastest Thumb in India when it comes to running away from a 10-minute Roblox game!',
-          7500
-        );
-      }
-      if (count === 3) {
-        showSystemToast(
-          '📱',
-          '<strong>LIVE PHONE TELEMETRY:</strong><br>0% Working/Studying • 99.8% Scrolling Reels & Ghosting Lobbies.',
-          7500
-        );
-      }
-      if (count === 4) {
-        showSystemToast(
-          '🛵',
-          '<strong>ZOMATO ORDER CONFIRMED:</strong><br>1x Extra-Large Bowl of "Sorry I Was Busy" Noodles & 2 Liters of Pure Cap Juice arriving at Koyel\'s house in 10 mins!',
-          7500
-        );
-      }
-      if (count === 5) {
-        playSound('violin');
-        violinModal.style.display = 'flex';
-      }
-      if (count === 6) {
-        startNasaExcuseTrap();
-      }
-      if (count === 7) {
-        screenHair.style.display = 'block';
-      }
-      if (count === 8) {
-        showSystemToast(
-          '🪫',
-          '<strong>Low Excuse Battery (2%)</strong><br>Your phone is critically low on fake excuses. Join a Roblox lobby immediately.',
-          7500
-        );
-      }
-      if (count === 9) {
-        showSystemToast(
-          '🩴',
-          '<strong>MOM RADAR ALERT:</strong><br>"She said she was busy, why is she aggressively tapping a red button?!" Flying Chappal inbound!',
-          7500
-        );
-      }
-      if (count === 10) {
-        spawnDecoyClones();
-      }
-      if (count === 11) {
-        playSound('alarm');
-        ceoCallModal.style.display = 'flex';
-      }
-      if (count === 12) {
-        clearDecoys();
-        document.body.classList.add('shake-screen');
-        posterCard.classList.add('flipped');
-        setTimeout(() => document.body.classList.remove('shake-screen'), 500);
-      }
-      if (count === 13) {
-        egoTrapModal.style.display = 'flex';
-      }
-      if (count === 14) {
-        posterCard.classList.remove('flipped');
-        overheatModal.style.display = 'flex';
-      }
-      if (count === 15) {
-        robloxCrashModal.style.display = 'flex';
-      }
-      if (count === 16) {
-        busyBtn.classList.add('camo-green');
-        acceptBtn.classList.add('camo-red');
-        busyBtn.textContent = "Hop On Roblox (Wait Don't Tap)";
-        acceptBtn.textContent = "Still Busy (100% Real Tap Me)";
-      }
-      if (count === 17) {
-        showSystemToast(
-          '🏥',
-          '<strong>ICICI THUMB INSURANCE:</strong><br>Your right thumb has filed a harassment complaint against you for making it sprint across the screen 17 times.',
-          7500
-        );
-      }
-      if (count === 18) {
-        captchaModal.style.display = 'flex';
-        setTimeout(() => captchaInput.focus(), 100);
-      }
-      if (count === 19) {
-        thumbScanModal.style.display = 'flex';
-      }
-    }
-
-    // --- 13. Full-Viewport Sprinting Button Logic ---
-    function dodgeButton(e) {
-      if (dodgeCount >= maxDodges) return;
-
-      if (e && e.type === 'touchstart') {
-        e.preventDefault();
-      }
-
-      const rect = busyBtn.getBoundingClientRect();
-      spawnEmojiParticle(rect.left + rect.width / 2, rect.top);
-
-      if (busyBtn.style.position !== 'fixed') {
-        busyBtn.style.left = `${rect.left}px`;
-        busyBtn.style.top = `${rect.top}px`;
-        busyBtn.style.bottom = 'auto';
-        busyBtn.style.position = 'fixed';
-        document.body.appendChild(busyBtn);
-      }
-
-      dodgeCount++;
-
-      if (dodgeCount % 8 === 0) {
-        playSound('boom');
-      } else if (dodgeCount % 4 === 0) {
-        playSound('clown');
-      } else if (dodgeCount !== 5) {
-        playSound('oof');
-      }
-
-      roastText.textContent = roasts[dodgeCount - 1];
-      updateChaosState(dodgeCount);
-
-      const btnWidth = busyBtn.offsetWidth || 160;
-      const btnHeight = busyBtn.offsetHeight || 44;
-      const pad = 16;
-
-      const maxX = Math.max(pad, window.innerWidth - btnWidth - pad);
-      const maxY = Math.max(60, window.innerHeight - btnHeight - pad);
-
-      let targetX = Math.floor(Math.random() * maxX);
-      let targetY = Math.floor(Math.random() * maxY);
-
-      if (Math.hypot(targetX - rect.left, targetY - rect.top) < 150) {
-        targetX = maxX - targetX + pad;
-        targetY = maxY - targetY + 40;
-      }
-
-      const finalX = Math.min(maxX, Math.max(pad, targetX));
-      const finalY = Math.min(maxY, Math.max(60, targetY));
-
-      totalPixelsChased += Math.round(Math.hypot(finalX - rect.left, finalY - rect.top));
-
-      requestAnimationFrame(() => {
-        busyBtn.style.left = `${finalX}px`;
-        busyBtn.style.top = `${finalY}px`;
-
-        const greenScale = 1 + (dodgeCount * 0.012);
-        acceptBtn.style.transform = `scale(${greenScale})`;
-
-        const redScale = Math.max(0.72, 1 - (dodgeCount * 0.013));
-        const randomTilt = (Math.random() * 22 - 11).toFixed(1);
-        busyBtn.style.transform = `scale(${redScale}) rotate(${randomTilt}deg)`;
-
-        if (dodgeCount === maxDodges) {
-          clearDecoys();
-          screenHair.style.display = 'none';
-          busyBtn.textContent = "👑 Claim Official AFK Pass";
-          busyBtn.classList.add('surrendered');
-          busyBtn.style.left = `${Math.max(pad, (window.innerWidth - 220) / 2)}px`;
-          busyBtn.style.top = `${window.innerHeight - 85}px`;
-        }
-      });
-    }
-
-    // Modal Controls
-    closeCrashBtn.addEventListener('click', () => {
-      robloxCrashModal.style.display = 'none';
-    });
-
-    // Non-case-sensitive + mobile-keyboard friendly CAPTCHA checker
-    function checkCaptchaInput() {
-      const val = captchaInput.value
-        .toLowerCase()
-        .replace(/[\[\]\.\,\!]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const exactTarget = "i admit i am scared of losing in roblox and my excuses are 100% cap";
-      const typoTarget  = "i admit i am scared if losing in roblox and my excuses are 100% cap";
-      const noPctTarget = "i admit i am scared of losing in roblox and my excuses are 100 cap";
-
-      const isMatch = (
-        val === exactTarget ||
-        val === typoTarget ||
-        val === noPctTarget ||
-        (val.includes("admit") && val.includes("scared") && val.includes("roblox") && val.includes("100") && val.includes("cap"))
-      );
-
-      if (isMatch) {
-        captchaSubmitBtn.disabled = false;
-        captchaSubmitBtn.classList.add('unlocked');
-        captchaHint.style.color = "#6bff84";
-        captchaHint.textContent = "✓ Verified! Tap the button below to continue.";
-      } else {
-        captchaSubmitBtn.disabled = true;
-        captchaSubmitBtn.classList.remove('unlocked');
-        captchaHint.textContent = "";
-      }
-    }
-
-    captchaInput.addEventListener('input', checkCaptchaInput);
-    captchaInput.addEventListener('keyup', checkCaptchaInput);
-    captchaInput.addEventListener('change', checkCaptchaInput);
-
-    captchaSubmitBtn.addEventListener('click', () => {
-      if (!captchaSubmitBtn.disabled) {
-        playSound('win');
-        captchaModal.style.display = 'none';
-      }
-    });
-
-    busyBtn.addEventListener('mouseover', dodgeButton);
-    busyBtn.addEventListener('touchstart', dodgeButton, { passive: false });
-
-    function getMarathonMeters() {
-      return Math.max(1, (totalPixelsChased / 95).toFixed(1));
-    }
-
-    // Final Outcomes
-    busyBtn.addEventListener('click', () => {
-      if (dodgeCount < maxDodges) {
-        dodgeButton(new Event('click'));
+      if (pct >= TRIGGER_PERCENT) {
+        triggerJumpscare();
         return;
       }
-      playSound('win');
-      clearDecoys();
-      screenHair.style.display = 'none';
-      posterCard.classList.remove('flipped');
-      busyBtn.style.display = 'none';
-      statusStamp.textContent = "PARDONED (FOR NOW)";
-      interactiveSection.style.display = 'none';
-      resultPanel.style.display = 'block';
 
-      const meters = getMarathonMeters();
-      resultTitle.textContent = "ALRIGHT, YOU WIN!";
-      resultDesc.textContent = `You survived NASA's Brain-Cell Scan, played Moan.mp3 7 times while cooling down a hot button, tried to wipe a fake hair off your screen, and chased a button 20 times just to stay offline!`;
-      statsReceiptBox.innerHTML = `
-        <strong>📊 OFFICIAL SHERIFF TELEMETRY RECEIPT:</strong><br>
-        • <strong>Thumb Marathon Sprinted:</strong> ${meters} meters (${totalPixelsChased.toLocaleString()} px)<br>
-        • <strong>Calories Burned Dodging:</strong> ${(dodgeCount * 1.4).toFixed(1)} kcal<br>
-        • <strong>Total Robux Debt Owed:</strong> ${robuxTax.toLocaleString()} Robux<br>
-        • <strong>Biometric Verdict:</strong> 100% Certified Lobby Dodger 👑
-      `;
-      receiptMessage = `👑 [SHERIFF PARDON]: My thumb sprinted ${meters} meters across the screen (20/20 dodges), played Moan.mp3 7 times, and racked up a ${robuxTax.toLocaleString()} Robux Fine for my AFK Pass!`;
-    });
+      rafId = requestAnimationFrame(scanLoop);
+    }
 
-    acceptBtn.addEventListener('click', () => {
-      playSound('win');
-      clearDecoys();
-      screenHair.style.display = 'none';
-      posterCard.classList.remove('flipped');
-      busyBtn.style.display = 'none';
-      statusStamp.textContent = "PROMISE KEPT!";
-      statusStamp.classList.add('resolved');
-      interactiveSection.style.display = 'none';
-      resultPanel.style.display = 'block';
+    function startScan(e) {
+      e.preventDefault();
+      if (scared || isHolding) return;
 
-      const meters = getMarathonMeters();
-      resultTitle.textContent = "PROMISE OFFICIALLY KEPT!";
-      resultDesc.textContent = `The Sheriff has waived your ${robuxTax.toLocaleString()} Robux fine! Fire up Roblox right now and drop the lobby invite!`;
-      statsReceiptBox.innerHTML = `
-        <strong>📊 OFFICIAL SHERIFF TELEMETRY RECEIPT:</strong><br>
-        • <strong>Dodges Before Surrender:</strong> ${dodgeCount} / 20<br>
-        • <strong>Thumb Distance Sprinted:</strong> ${meters} meters<br>
-        • <strong>Robux Fine Waived:</strong> ${robuxTax.toLocaleString()} Robux<br>
-        • <strong>Status:</strong> Hopping on Roblox right now! 🎮
-      `;
-      receiptMessage = `🤠 [BOUNTY CLAIMED]: Keeping my promise after ${dodgeCount} button dodges (${meters}m thumb sprint & ${robuxTax.toLocaleString()} Robux fine waived)! Hopping on Roblox—drop the invite!`;
-    });
+      unlockAudio();
+      isHolding = true;
+      startTime = Date.now();
+      scannerBtn.classList.add("scanning");
 
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(receiptMessage).then(() => {
-        copyBtn.textContent = "Copied! Paste it in chat ✓";
-      }).catch(() => {
-        copyBtn.textContent = "Screenshot this screen!";
-      });
-    });
+      scheduleHeartbeat(0);
+      rafId = requestAnimationFrame(scanLoop);
+    }
+
+    function stopScan() {
+      if (scared || !isHolding) return;
+
+      isHolding = false;
+      clearTimeout(heartbeatTimeout);
+      cancelAnimationFrame(rafId);
+
+      scannerBtn.classList.remove("scanning");
+      percentEl.textContent = "0%";
+      ringFill.style.strokeDashoffset = CIRCUMFERENCE;
+      statusEl.textContent = "Don't lift! Hold continuously to 100%";
+    }
+
+    scannerBtn.addEventListener("pointerdown", startScan);
+    window.addEventListener("pointerup", stopScan);
+    window.addEventListener("pointercancel", stopScan);
+    scannerBtn.addEventListener("pointerleave", stopScan);
   </script>
 </body>
 </html>
