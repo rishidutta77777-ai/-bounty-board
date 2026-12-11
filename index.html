@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   
-  <!-- Innocent Link Preview for Instagram DM -->
   <title>AuraScan AI — Gamer Vibe & Reflex Check</title>
   <meta property="og:title" content="AuraScan AI — Gamer Vibe & Reflex Check" />
   <meta property="og:description" content="Hold your thumb for 5 seconds to scan your real-time gamer aura & reflex tier." />
@@ -180,7 +179,27 @@
       color: #627594;
     }
 
-    /* JUMPSCARE OVERLAY (Preloaded in DOM for zero delay) */
+    /* INSTANT WHITE FLASH */
+    #flash {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #flash.bang {
+      animation: flashBang 0.18s ease-out forwards;
+    }
+
+    @keyframes flashBang {
+      0%   { opacity: 1; }
+      40%  { opacity: 0.9; }
+      100% { opacity: 0; }
+    }
+
+    /* JUMPSCARE OVERLAY */
     #scare-overlay {
       position: fixed;
       inset: 0;
@@ -199,7 +218,7 @@
       visibility: visible;
       opacity: 1;
       pointer-events: auto;
-      animation: strobeBg 0.08s infinite;
+      animation: strobeBg 0.055s infinite;
     }
 
     #ghost-img {
@@ -208,34 +227,34 @@
       object-fit: cover;
       object-position: center 40%;
       transform-origin: center 42%;
-      transform: scale(0.18);
+      transform: scale(1.12);
       will-change: transform, filter;
     }
 
+    /* Instant lunge + violent strobe shake */
     #scare-overlay.active #ghost-img {
       animation:
-        popOut 0.13s cubic-bezier(0.1, 0.9, 0.2, 1) forwards,
-        violentShake 0.065s linear 0.13s infinite;
+        lungeSlap 0.09s cubic-bezier(0.1, 0.95, 0.2, 1) forwards,
+        violentShake 0.045s linear 0.09s infinite;
     }
 
-    @keyframes popOut {
-      0%   { transform: scale(0.18); filter: brightness(0.4) contrast(1.4); }
-      70%  { transform: scale(1.42); filter: brightness(1.5) contrast(1.6); }
-      100% { transform: scale(1.18); filter: brightness(1.15) contrast(1.35); }
+    @keyframes lungeSlap {
+      0%   { transform: scale(1.02); filter: brightness(2.2) contrast(2.2); }
+      100% { transform: scale(1.36); filter: brightness(1.3) contrast(1.8); }
     }
 
     @keyframes violentShake {
-      0%   { transform: scale(1.20) translate(0px, 0px) rotate(0deg); filter: contrast(1.4); }
-      20%  { transform: scale(1.28) translate(-14px, 10px) rotate(-3deg); filter: invert(0.12) contrast(1.7); }
-      40%  { transform: scale(1.16) translate(14px, -12px) rotate(3deg); filter: brightness(1.4) contrast(1.5); }
-      60%  { transform: scale(1.30) translate(-10px, -10px) rotate(-2deg); filter: contrast(1.8); }
-      80%  { transform: scale(1.18) translate(12px, 12px) rotate(2deg); filter: brightness(0.85) contrast(1.6); }
-      100% { transform: scale(1.22) translate(0px, 0px) rotate(0deg); }
+      0%   { transform: scale(1.36) translate(0px, 0px) rotate(0deg); filter: contrast(1.8); }
+      20%  { transform: scale(1.48) translate(-18px, 14px) rotate(-4deg); filter: invert(0.95) contrast(2.2); }
+      40%  { transform: scale(1.30) translate(18px, -16px) rotate(4deg); filter: brightness(1.6) contrast(2.0); }
+      60%  { transform: scale(1.45) translate(-14px, -14px) rotate(-3deg); filter: contrast(2.1); }
+      80%  { transform: scale(1.34) translate(16px, 14px) rotate(3deg); filter: brightness(0.75) contrast(1.9); }
+      100% { transform: scale(1.40) translate(0px, 0px) rotate(0deg); }
     }
 
     @keyframes strobeBg {
       0%, 100% { background: #000; }
-      50%      { background: #260000; }
+      50%      { background: #3b0000; }
     }
 
     /* AFTER PRANK SCREEN */
@@ -322,7 +341,8 @@
     <div class="hint">Set volume to 50–60% to hear pulse calibration</div>
   </div>
 
-  <!-- Jumpscare Overlay -->
+  <!-- Flash + Jumpscare Overlay -->
+  <div id="flash"></div>
   <div id="scare-overlay">
     <img id="ghost-img" src="ghost.jpg" alt="" />
   </div>
@@ -334,7 +354,6 @@
     <button class="retry-btn" onclick="location.reload()">Scan Again</button>
   </div>
 
-  <!-- Scream Audio (Preloaded) -->
   <audio id="scream-audio" src="scream.mp3" preload="auto"></audio>
 
   <script>
@@ -342,15 +361,17 @@
     const ringFill     = document.getElementById("ring-fill");
     const percentEl    = document.getElementById("percent");
     const statusEl     = document.getElementById("status");
+    const flashEl      = document.getElementById("flash");
     const scareOverlay = document.getElementById("scare-overlay");
     const revealScreen = document.getElementById("reveal-screen");
     const screamAudio  = document.getElementById("scream-audio");
 
     const CIRCUMFERENCE = 502;
-    const SCAN_DURATION_MS = 4800;
-    const TRIGGER_PERCENT = 94;
+    const SCAN_DURATION_MS = 4600;
+    const FREEZE_PERCENT = 91; // Freezes here with dead silence before the blast
 
     let isHolding = false;
+    let frozen = false;
     let scared = false;
     let startTime = 0;
     let rafId = null;
@@ -359,7 +380,7 @@
     let audioCtx = null;
 
     function playHeartbeat(intensity) {
-      if (!audioCtx) return;
+      if (!audioCtx || frozen || scared) return;
       const now = audioCtx.currentTime;
 
       const makeThump = (offset, freqStart, gainPeak) => {
@@ -379,20 +400,39 @@
         osc.stop(now + offset + 0.15);
       };
 
-      // Quiet heartbeat for high contrast against the scream
-      const vol = 0.08 + intensity * 0.10;
+      const vol = 0.07 + intensity * 0.09;
       makeThump(0, 75, vol);
       makeThump(0.16, 60, vol * 0.8);
 
       if (navigator.vibrate) {
-        navigator.vibrate([45, 75, 65]);
+        navigator.vibrate([40, 70, 55]);
       }
     }
 
+    // Sudden sub-bass impact boom layered right on top of the scream
+    function playImpactSlam() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(22, now + 0.45);
+
+      gain.gain.setValueAtTime(0.95, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.52);
+    }
+
     function scheduleHeartbeat(progress) {
-      if (!isHolding || scared) return;
+      if (!isHolding || frozen || scared) return;
       playHeartbeat(progress);
-      const nextDelay = Math.max(310, 760 - progress * 470);
+      const nextDelay = Math.max(300, 740 - progress * 460);
       heartbeatTimeout = setTimeout(() => {
         const currentProgress = Math.min(1, (Date.now() - startTime) / SCAN_DURATION_MS);
         scheduleHeartbeat(currentProgress);
@@ -413,7 +453,7 @@
         screamAudio.play().then(() => {
           screamAudio.pause();
           screamAudio.currentTime = 0;
-          screamAudio.volume = 0.7;
+          screamAudio.volume = 1.0;
           audioUnlocked = true;
         }).catch(() => {});
       }
@@ -426,30 +466,45 @@
       else               statusEl.textContent = "Finalizing aura score...";
     }
 
-    function triggerJumpscare() {
-      scared = true;
-      isHolding = false;
+    // Step 1: Fake freeze + 750ms dead silence so she leans in
+    function triggerFakeFreeze() {
+      frozen = true;
       clearTimeout(heartbeatTimeout);
       cancelAnimationFrame(rafId);
 
+      scannerBtn.classList.remove("scanning");
+      statusEl.textContent = "Calibrating... stay still";
+
+      setTimeout(() => {
+        triggerJumpscare();
+      }, 750);
+    }
+
+    // Step 2: Sudden white flash + full-screen slap + bass slam + scream
+    function triggerJumpscare() {
+      scared = true;
+      isHolding = false;
+
+      flashEl.classList.add("bang");
       scareOverlay.classList.add("active");
 
+      playImpactSlam();
       screamAudio.currentTime = 0;
-      screamAudio.volume = 0.7;
+      screamAudio.volume = 1.0;
       screamAudio.play().catch(() => {});
 
       if (navigator.vibrate) {
-        navigator.vibrate([300, 40, 400, 40, 500, 40, 600]);
+        navigator.vibrate([350, 35, 450, 35, 550, 35, 650]);
       }
 
       setTimeout(() => {
         scareOverlay.classList.remove("active");
         revealScreen.classList.add("active");
-      }, 2600);
+      }, 2400);
     }
 
     function scanLoop() {
-      if (!isHolding || scared) return;
+      if (!isHolding || frozen || scared) return;
 
       const elapsed = Date.now() - startTime;
       const progress = Math.min(1, elapsed / SCAN_DURATION_MS);
@@ -459,8 +514,8 @@
       ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
       updateStatusText(pct);
 
-      if (pct >= TRIGGER_PERCENT) {
-        triggerJumpscare();
+      if (pct >= FREEZE_PERCENT) {
+        triggerFakeFreeze();
         return;
       }
 
@@ -469,7 +524,7 @@
 
     function startScan(e) {
       e.preventDefault();
-      if (scared || isHolding) return;
+      if (scared || frozen || isHolding) return;
 
       unlockAudio();
       isHolding = true;
@@ -481,7 +536,8 @@
     }
 
     function stopScan() {
-      if (scared || !isHolding) return;
+      // Once frozen at 91%, lifting thumb won't save her!
+      if (scared || frozen || !isHolding) return;
 
       isHolding = false;
       clearTimeout(heartbeatTimeout);
