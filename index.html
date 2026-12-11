@@ -94,7 +94,6 @@
       color: #94a3b8;
     }
 
-    /* Test Screen */
     .hidden {
       display: none !important;
     }
@@ -103,6 +102,12 @@
       font-size: 13px;
       font-weight: 600;
       color: #64748b;
+      min-height: 18px;
+      transition: color 0.15s ease;
+    }
+
+    .level-label.error {
+      color: #dc2626;
     }
 
     .eye-box {
@@ -127,19 +132,20 @@
 
     /* Level 2: Smaller & Lighter */
     .lvl-2 {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       color: #64748b;
     }
 
-    /* Level 3: Tiny & Faint Grey (Forces squinting & bringing phone close) */
+    /* Level 3: Super Tiny & Faint (Forces bringing phone right up to the eyes) */
     .lvl-3 {
-      font-size: 8px;
+      font-size: 5px;
       font-weight: 500;
-      letter-spacing: 1.8px;
-      color: #cbd5e1;
-      filter: blur(0.35px);
+      letter-spacing: 0.9px;
+      color: #d5dee8;
+      filter: blur(0.45px);
+      transform: scale(0.92);
     }
 
     .options {
@@ -159,12 +165,31 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
     .opt-btn:active {
       transform: scale(0.96);
-      background: #e2e8f0;
+    }
+
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      animation: btnShake 0.3s ease;
+    }
+
+    @keyframes btnShake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-6px); }
+      50%      { transform: translateX(6px); }
+      75%      { transform: translateX(-4px); }
     }
 
     /* WHITE FLASH */
@@ -363,14 +388,15 @@
       },
       {
         badge: "Level 3 of 3 — 20/20 Check",
-        hint: "Look closely & tap the exact code",
-        code: "V7Q2",
+        hint: "Look very closely & tap the exact code",
+        code: "8B0Q",
         cls: "lvl-3",
-        options: ["V7Q2", "V7O2", "Y7Q2", "V1Q2"]
+        options: ["8B0Q", "880Q", "8B0O", "BB0Q"]
       }
     ];
 
     let currentLevel = 0;
+    let isTransitioning = false;
     let scared = false;
     let scareTimer = null;
     let audioCtx = null;
@@ -396,7 +422,6 @@
       }
     }
 
-    // Soft pleasant chime for Level 1 & 2 (lowers guard & confirms sound is ON)
     function playSoftChime() {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
@@ -415,7 +440,24 @@
       osc.stop(now + 0.2);
     }
 
-    // Sub-bass slam layered with scream
+    function playWrongBuzz() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.linearRampToValueAtTime(130, now + 0.16);
+
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+
     function playImpactSlam() {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
@@ -458,9 +500,11 @@
     }
 
     function loadLevel(idx) {
+      isTransitioning = false;
       const data = levels[idx];
       levelBadge.textContent = data.badge;
       levelHint.textContent = data.hint;
+      levelHint.classList.remove("error");
       targetText.textContent = data.code;
       targetText.className = data.cls;
 
@@ -469,27 +513,46 @@
         const btn = document.createElement("button");
         btn.className = "opt-btn";
         btn.textContent = opt;
-        btn.addEventListener("click", () => handleAnswer(idx));
+        btn.addEventListener("click", () => handleAnswer(idx, opt, btn));
         optionsBox.appendChild(btn);
       });
 
-      // On Level 3: wait 3.5 seconds while she squints & brings phone close, then BLAST!
+      // On Level 3: 3.8s while she brings phone close to read tiny 5px text, then BLAST!
       if (idx === 2) {
         scareTimer = setTimeout(() => {
           triggerJumpscare();
-        }, 3500);
+        }, 3800);
       }
     }
 
-    function handleAnswer(idx) {
-      if (scared) return;
-      if (idx < 2) {
-        playSoftChime();
-        currentLevel++;
-        loadLevel(currentLevel);
-      } else {
-        // If she taps any option early on Level 3, trigger immediately
+    function handleAnswer(idx, chosenOpt, btnEl) {
+      if (scared || isTransitioning) return;
+
+      // On Level 3, any tap triggers the jumpscare immediately
+      if (idx === 2) {
         triggerJumpscare();
+        return;
+      }
+
+      // Check real answer on Level 1 & 2
+      if (chosenOpt === levels[idx].code) {
+        isTransitioning = true;
+        btnEl.classList.add("correct");
+        playSoftChime();
+        setTimeout(() => {
+          currentLevel++;
+          loadLevel(currentLevel);
+        }, 280);
+      } else {
+        btnEl.classList.remove("wrong");
+        void btnEl.offsetWidth; // restart shake animation if tapped again
+        btnEl.classList.add("wrong");
+        playWrongBuzz();
+        levelHint.textContent = "Wrong code! Look closely and try again.";
+        levelHint.classList.add("error");
+        setTimeout(() => {
+          btnEl.classList.remove("wrong");
+        }, 450);
       }
     }
 
