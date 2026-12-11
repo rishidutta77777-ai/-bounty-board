@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   
-  <title>AuraScan AI — Gamer Vibe & Reflex Check</title>
-  <meta property="og:title" content="AuraScan AI — Gamer Vibe & Reflex Check" />
-  <meta property="og:description" content="Hold your thumb for 5 seconds to scan your real-time gamer aura & reflex tier." />
-  <meta name="theme-color" content="#060b16" />
+  <!-- Clean Link Preview for Instagram DM -->
+  <title>OptiCheck 20/20 — Quick Eye Power Test</title>
+  <meta property="og:title" content="OptiCheck 20/20 — Quick Eye Power Test" />
+  <meta property="og:description" content="Test your visual clarity and focus in 3 quick levels. Can you pass Level 3?" />
+  <meta name="theme-color" content="#ffffff" />
 
   <style>
     * {
@@ -17,169 +18,156 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-touch-callout: none;
     }
 
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #0f1c38 0%, #060b16 70%);
-      color: #e6f1ff;
+      background: #f4f7fb;
+      color: #1e293b;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: none;
+      touch-action: manipulation;
     }
 
-    .container {
+    .card {
       width: 90%;
-      max-width: 380px;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
-      padding: 28px 20px;
-      background: rgba(13, 22, 42, 0.7);
-      border: 1px solid rgba(0, 242, 254, 0.2);
-      border-radius: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(10px);
+      gap: 18px;
     }
 
-    .badge {
+    .tag {
       font-size: 11px;
-      letter-spacing: 2px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #00f2fe;
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid rgba(0, 242, 254, 0.3);
+      color: #2563eb;
+      background: #eff6ff;
       padding: 6px 14px;
       border-radius: 999px;
-      font-weight: 600;
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      color: #0f172a;
     }
 
-    .subtitle {
+    .desc {
       font-size: 14px;
-      color: #94a9c9;
-      line-height: 1.45;
+      color: #64748b;
+      line-height: 1.5;
     }
 
-    .scanner-wrap {
-      position: relative;
-      width: 175px;
-      height: 175px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 8px 0;
-    }
-
-    .progress-ring {
-      position: absolute;
-      inset: 0;
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-
-    .progress-ring circle {
-      fill: none;
-      stroke-width: 6;
-    }
-
-    .ring-bg {
-      stroke: rgba(0, 242, 254, 0.15);
-    }
-
-    .ring-fill {
-      stroke: #00f2fe;
-      stroke-linecap: round;
-      stroke-dasharray: 502;
-      stroke-dashoffset: 502;
-      transition: stroke-dashoffset 0.06s linear;
-      filter: drop-shadow(0 0 8px #00f2fe);
-    }
-
-    .scanner-btn {
-      position: relative;
-      width: 142px;
-      height: 142px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.16) 0%, rgba(7, 15, 32, 0.95) 75%);
-      border: 1.5px solid rgba(0, 242, 254, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      touch-action: none;
-    }
-
-    .scanner-btn.scanning {
-      transform: scale(0.95);
-      box-shadow: 0 0 32px rgba(0, 242, 254, 0.45);
-      border-color: #00f2fe;
-    }
-
-    .fingerprint {
-      width: 72px;
-      height: 72px;
-      stroke: #00f2fe;
-      opacity: 0.85;
-      pointer-events: none;
-    }
-
-    .scan-line {
-      position: absolute;
-      left: 0;
+    .start-btn {
       width: 100%;
-      height: 3px;
-      background: #00f2fe;
-      box-shadow: 0 0 14px 3px #00f2fe;
-      top: 0;
-      opacity: 0;
-      pointer-events: none;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
     }
 
-    .scanner-btn.scanning .scan-line {
-      opacity: 1;
-      animation: scanMove 1.1s ease-in-out infinite alternate;
+    .start-btn:active {
+      transform: scale(0.97);
+      background: #1d4ed8;
     }
 
-    @keyframes scanMove {
-      from { top: 10%; }
-      to { top: 88%; }
-    }
-
-    .percent {
-      font-size: 28px;
-      font-weight: 700;
-      color: #00f2fe;
-      font-variant-numeric: tabular-nums;
-      min-height: 34px;
-    }
-
-    .status {
-      font-size: 13.5px;
-      color: #a9bddb;
-      min-height: 20px;
-    }
-
-    .hint {
+    .note {
       font-size: 12px;
-      color: #627594;
+      color: #94a3b8;
     }
 
-    /* INSTANT WHITE FLASH */
+    /* Test Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .level-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .eye-box {
+      width: 100%;
+      height: 130px;
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* Level 1: Big & Clear */
+    .lvl-1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #0f172a;
+    }
+
+    /* Level 2: Smaller & Lighter */
+    .lvl-2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #64748b;
+    }
+
+    /* Level 3: Tiny & Faint Grey (Forces squinting & bringing phone close) */
+    .lvl-3 {
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      color: #cbd5e1;
+      filter: blur(0.35px);
+    }
+
+    .options {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      padding: 13px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.96);
+      background: #e2e8f0;
+    }
+
+    /* WHITE FLASH */
     #flash {
       position: fixed;
       inset: 0;
@@ -190,7 +178,7 @@
     }
 
     #flash.bang {
-      animation: flashBang 0.18s ease-out forwards;
+      animation: flashBang 0.16s ease-out forwards;
     }
 
     @keyframes flashBang {
@@ -199,7 +187,7 @@
       100% { opacity: 0; }
     }
 
-    /* JUMPSCARE OVERLAY */
+    /* JUMPSCARE OVERLAY (Preloaded for zero lag) */
     #scare-overlay {
       position: fixed;
       inset: 0;
@@ -218,7 +206,7 @@
       visibility: visible;
       opacity: 1;
       pointer-events: auto;
-      animation: strobeBg 0.055s infinite;
+      animation: strobeBg 0.05s infinite;
     }
 
     #ghost-img {
@@ -227,27 +215,26 @@
       object-fit: cover;
       object-position: center 40%;
       transform-origin: center 42%;
-      transform: scale(1.12);
+      transform: scale(1.05);
       will-change: transform, filter;
     }
 
-    /* Instant lunge + violent strobe shake */
     #scare-overlay.active #ghost-img {
       animation:
-        lungeSlap 0.09s cubic-bezier(0.1, 0.95, 0.2, 1) forwards,
-        violentShake 0.045s linear 0.09s infinite;
+        lungeSlap 0.08s cubic-bezier(0.1, 0.95, 0.2, 1) forwards,
+        violentShake 0.045s linear 0.08s infinite;
     }
 
     @keyframes lungeSlap {
-      0%   { transform: scale(1.02); filter: brightness(2.2) contrast(2.2); }
-      100% { transform: scale(1.36); filter: brightness(1.3) contrast(1.8); }
+      0%   { transform: scale(1.0); filter: brightness(2.2) contrast(2.2); }
+      100% { transform: scale(1.38); filter: brightness(1.25) contrast(1.8); }
     }
 
     @keyframes violentShake {
-      0%   { transform: scale(1.36) translate(0px, 0px) rotate(0deg); filter: contrast(1.8); }
+      0%   { transform: scale(1.38) translate(0px, 0px) rotate(0deg); filter: contrast(1.8); }
       20%  { transform: scale(1.48) translate(-18px, 14px) rotate(-4deg); filter: invert(0.95) contrast(2.2); }
-      40%  { transform: scale(1.30) translate(18px, -16px) rotate(4deg); filter: brightness(1.6) contrast(2.0); }
-      60%  { transform: scale(1.45) translate(-14px, -14px) rotate(-3deg); filter: contrast(2.1); }
+      40%  { transform: scale(1.32) translate(18px, -16px) rotate(4deg); filter: brightness(1.6) contrast(2.0); }
+      60%  { transform: scale(1.46) translate(-14px, -14px) rotate(-3deg); filter: contrast(2.1); }
       80%  { transform: scale(1.34) translate(16px, 14px) rotate(3deg); filter: brightness(0.75) contrast(1.9); }
       100% { transform: scale(1.40) translate(0px, 0px) rotate(0deg); }
     }
@@ -262,7 +249,8 @@
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: #060b16;
+      background: #0f172a;
+      color: #f8fafc;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -274,7 +262,7 @@
 
     #reveal-screen.active {
       display: flex;
-      animation: fadeIn 0.4s ease forwards;
+      animation: fadeIn 0.35s ease forwards;
     }
 
     @keyframes fadeIn {
@@ -284,23 +272,23 @@
 
     #reveal-screen h2 {
       font-size: 28px;
-      color: #00f2fe;
+      color: #38bdf8;
     }
 
     #reveal-screen p {
       font-size: 16px;
-      color: #b7c9e2;
+      color: #cbd5e1;
       max-width: 300px;
       line-height: 1.5;
     }
 
     .retry-btn {
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 12px 26px;
       border-radius: 999px;
-      border: 1px solid #00f2fe;
-      background: rgba(0, 242, 254, 0.12);
-      color: #00f2fe;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -309,135 +297,84 @@
 </head>
 <body oncontextmenu="return false;">
 
-  <div class="container">
-    <div class="badge">AI Bio-Aura v2.6</div>
-    <h1>Gamer Aura Scanner</h1>
-    <p class="subtitle">Place and hold your thumb on the sensor for 5 seconds to measure your reflex & aura tier.</p>
-
-    <div class="scanner-wrap">
-      <svg class="progress-ring" width="175" height="175" viewBox="0 0 175 175">
-        <circle class="ring-bg" cx="87.5" cy="87.5" r="80"></circle>
-        <circle class="ring-fill" id="ring-fill" cx="87.5" cy="87.5" r="80"></circle>
-      </svg>
-
-      <div class="scanner-btn" id="scanner-btn">
-        <div class="scan-line"></div>
-        <svg class="fingerprint" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
-          <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-          <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-          <path d="M2 12a10 10 0 0 1 18-6"/>
-          <path d="M2 16h.01"/>
-          <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
-          <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
-          <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
-          <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="percent" id="percent">0%</div>
-    <div class="status" id="status">Hold thumb on sensor to begin</div>
-    <div class="hint">Set volume to 50–60% to hear pulse calibration</div>
+  <!-- START SCREEN -->
+  <div class="card" id="start-screen">
+    <div class="tag">OptiCheck 20/20</div>
+    <h1>Eye Power & Focus Test</h1>
+    <p class="desc">Read the code inside the box and tap the matching option below. Only 3 quick levels.</p>
+    <button class="start-btn" id="start-btn">Start Vision Test</button>
+    <p class="note">Keep sound ON for audio feedback chimes</p>
   </div>
 
-  <!-- Flash + Jumpscare Overlay -->
+  <!-- TEST SCREEN -->
+  <div class="card hidden" id="test-screen">
+    <div class="tag" id="level-badge">Level 1 of 3</div>
+    <div class="level-label" id="level-hint">Tap the exact code shown below</div>
+
+    <div class="eye-box">
+      <div id="target-text" class="lvl-1">K8R4</div>
+    </div>
+
+    <div class="options" id="options-box"></div>
+  </div>
+
+  <!-- FLASH & JUMPSCARE -->
   <div id="flash"></div>
   <div id="scare-overlay">
     <img id="ghost-img" src="ghost.jpg" alt="" />
   </div>
 
-  <!-- After Prank Screen -->
+  <!-- REVEAL SCREEN -->
   <div id="reveal-screen">
     <h2>Haha Gotcha! 😂👻</h2>
-    <p>Bolechhili na jumpscare-e tor bhoy lage na? Ekhon kemon laglo?</p>
-    <button class="retry-btn" onclick="location.reload()">Scan Again</button>
+    <p>Chashma lagbe na tor, kintu ekhon bhoi laglo toh? Bolechhili na jumpscare-e kichu hoy na!</p>
+    <button class="retry-btn" onclick="location.reload()">Try Again</button>
   </div>
 
   <audio id="scream-audio" src="scream.mp3" preload="auto"></audio>
 
   <script>
-    const scannerBtn   = document.getElementById("scanner-btn");
-    const ringFill     = document.getElementById("ring-fill");
-    const percentEl    = document.getElementById("percent");
-    const statusEl     = document.getElementById("status");
+    const startScreen  = document.getElementById("start-screen");
+    const testScreen   = document.getElementById("test-screen");
+    const startBtn     = document.getElementById("start-btn");
+    const levelBadge   = document.getElementById("level-badge");
+    const levelHint    = document.getElementById("level-hint");
+    const targetText   = document.getElementById("target-text");
+    const optionsBox   = document.getElementById("options-box");
     const flashEl      = document.getElementById("flash");
     const scareOverlay = document.getElementById("scare-overlay");
     const revealScreen = document.getElementById("reveal-screen");
     const screamAudio  = document.getElementById("scream-audio");
 
-    const CIRCUMFERENCE = 502;
-    const SCAN_DURATION_MS = 4600;
-    const FREEZE_PERCENT = 91; // Freezes here with dead silence before the blast
-
-    let isHolding = false;
-    let frozen = false;
-    let scared = false;
-    let startTime = 0;
-    let rafId = null;
-    let heartbeatTimeout = null;
-    let audioUnlocked = false;
-    let audioCtx = null;
-
-    function playHeartbeat(intensity) {
-      if (!audioCtx || frozen || scared) return;
-      const now = audioCtx.currentTime;
-
-      const makeThump = (offset, freqStart, gainPeak) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freqStart, now + offset);
-        osc.frequency.exponentialRampToValueAtTime(30, now + offset + 0.12);
-
-        gain.gain.setValueAtTime(0.001, now + offset);
-        gain.gain.linearRampToValueAtTime(gainPeak, now + offset + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + offset);
-        osc.stop(now + offset + 0.15);
-      };
-
-      const vol = 0.07 + intensity * 0.09;
-      makeThump(0, 75, vol);
-      makeThump(0.16, 60, vol * 0.8);
-
-      if (navigator.vibrate) {
-        navigator.vibrate([40, 70, 55]);
+    const levels = [
+      {
+        badge: "Level 1 of 3",
+        hint: "Tap the exact code shown below",
+        code: "K8R4",
+        cls: "lvl-1",
+        options: ["K8B4", "K8R4", "H8R4", "K3R4"]
+      },
+      {
+        badge: "Level 2 of 3",
+        hint: "Good! Now try this smaller one",
+        code: "M3X9",
+        cls: "lvl-2",
+        options: ["M3X9", "N3X9", "M8X9", "M3K9"]
+      },
+      {
+        badge: "Level 3 of 3 — 20/20 Check",
+        hint: "Look closely & tap the exact code",
+        code: "V7Q2",
+        cls: "lvl-3",
+        options: ["V7Q2", "V7O2", "Y7Q2", "V1Q2"]
       }
-    }
+    ];
 
-    // Sudden sub-bass impact boom layered right on top of the scream
-    function playImpactSlam() {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(110, now);
-      osc.frequency.exponentialRampToValueAtTime(22, now + 0.45);
-
-      gain.gain.setValueAtTime(0.95, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.52);
-    }
-
-    function scheduleHeartbeat(progress) {
-      if (!isHolding || frozen || scared) return;
-      playHeartbeat(progress);
-      const nextDelay = Math.max(300, 740 - progress * 460);
-      heartbeatTimeout = setTimeout(() => {
-        const currentProgress = Math.min(1, (Date.now() - startTime) / SCAN_DURATION_MS);
-        scheduleHeartbeat(currentProgress);
-      }, nextDelay);
-    }
+    let currentLevel = 0;
+    let scared = false;
+    let scareTimer = null;
+    let audioCtx = null;
+    let audioUnlocked = false;
 
     function unlockAudio() {
       if (!audioCtx) {
@@ -459,31 +396,48 @@
       }
     }
 
-    function updateStatusText(pct) {
-      if (pct < 25)      statusEl.textContent = "Detecting biometric print...";
-      else if (pct < 50) statusEl.textContent = "Reading pulse & reflex rhythm...";
-      else if (pct < 75) statusEl.textContent = "Analyzing gamer aura tier...";
-      else               statusEl.textContent = "Finalizing aura score...";
+    // Soft pleasant chime for Level 1 & 2 (lowers guard & confirms sound is ON)
+    function playSoftChime() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.2);
     }
 
-    // Step 1: Fake freeze + 750ms dead silence so she leans in
-    function triggerFakeFreeze() {
-      frozen = true;
-      clearTimeout(heartbeatTimeout);
-      cancelAnimationFrame(rafId);
+    // Sub-bass slam layered with scream
+    function playImpactSlam() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(22, now + 0.45);
 
-      scannerBtn.classList.remove("scanning");
-      statusEl.textContent = "Calibrating... stay still";
+      gain.gain.setValueAtTime(1.0, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
 
-      setTimeout(() => {
-        triggerJumpscare();
-      }, 750);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.52);
     }
 
-    // Step 2: Sudden white flash + full-screen slap + bass slam + scream
     function triggerJumpscare() {
+      if (scared) return;
       scared = true;
-      isHolding = false;
+      clearTimeout(scareTimer);
 
       flashEl.classList.add("bang");
       scareOverlay.classList.add("active");
@@ -503,56 +457,49 @@
       }, 2400);
     }
 
-    function scanLoop() {
-      if (!isHolding || frozen || scared) return;
+    function loadLevel(idx) {
+      const data = levels[idx];
+      levelBadge.textContent = data.badge;
+      levelHint.textContent = data.hint;
+      targetText.textContent = data.code;
+      targetText.className = data.cls;
 
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(1, elapsed / SCAN_DURATION_MS);
-      const pct = Math.floor(progress * 100);
+      optionsBox.innerHTML = "";
+      data.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsBox.appendChild(btn);
+      });
 
-      percentEl.textContent = pct + "%";
-      ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-      updateStatusText(pct);
-
-      if (pct >= FREEZE_PERCENT) {
-        triggerFakeFreeze();
-        return;
+      // On Level 3: wait 3.5 seconds while she squints & brings phone close, then BLAST!
+      if (idx === 2) {
+        scareTimer = setTimeout(() => {
+          triggerJumpscare();
+        }, 3500);
       }
-
-      rafId = requestAnimationFrame(scanLoop);
     }
 
-    function startScan(e) {
-      e.preventDefault();
-      if (scared || frozen || isHolding) return;
+    function handleAnswer(idx) {
+      if (scared) return;
+      if (idx < 2) {
+        playSoftChime();
+        currentLevel++;
+        loadLevel(currentLevel);
+      } else {
+        // If she taps any option early on Level 3, trigger immediately
+        triggerJumpscare();
+      }
+    }
 
+    startBtn.addEventListener("click", () => {
       unlockAudio();
-      isHolding = true;
-      startTime = Date.now();
-      scannerBtn.classList.add("scanning");
-
-      scheduleHeartbeat(0);
-      rafId = requestAnimationFrame(scanLoop);
-    }
-
-    function stopScan() {
-      // Once frozen at 91%, lifting thumb won't save her!
-      if (scared || frozen || !isHolding) return;
-
-      isHolding = false;
-      clearTimeout(heartbeatTimeout);
-      cancelAnimationFrame(rafId);
-
-      scannerBtn.classList.remove("scanning");
-      percentEl.textContent = "0%";
-      ringFill.style.strokeDashoffset = CIRCUMFERENCE;
-      statusEl.textContent = "Don't lift! Hold continuously to 100%";
-    }
-
-    scannerBtn.addEventListener("pointerdown", startScan);
-    window.addEventListener("pointerup", stopScan);
-    window.addEventListener("pointercancel", stopScan);
-    scannerBtn.addEventListener("pointerleave", stopScan);
+      playSoftChime();
+      startScreen.classList.add("hidden");
+      testScreen.classList.remove("hidden");
+      loadLevel(0);
+    });
   </script>
 </body>
 </html>
